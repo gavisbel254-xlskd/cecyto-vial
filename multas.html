@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Multas 💰 | CECyTO VIAL</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            background: linear-gradient(rgba(40,0,0,0.8), rgba(0,0,0,0.9)), url('https://tse2.mm.bing.net/th/id/OIP.abUlwxzjG9v4YdoouvSiegHaE8?r=0&pid=Api&h=220&P=0');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+        .contenedor { max-width: 950px; margin: 0 auto; }
+        .volver {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid #ff6600;
+            color: #ff6600;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 8px #ff6600;
+            margin-bottom: 30px;
+        }
+        .volver:hover { background: #ff6600; color: #000; box-shadow: 0 0 20px #ff6600; }
+        h1 {
+            color: #ff6600;
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 40px;
+            text-shadow: 0 0 10px #ff6600, 0 0 20px #ff6600;
+        }
+        .categoria {
+            background: rgba(0,0,0,0.6);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+        .categoria:hover { transform: translateX(8px); }
+        .leves { border-left: 4px solid #0ff; box-shadow: -5px 0 15px rgba(0,255,255,0.3); }
+        .graves { border-left: 4px solid #ff0; box-shadow: -5px 0 15px rgba(255,255,0,0.3); }
+        .supergraves { border-left: 4px solid #f00; box-shadow: -5px 0 15px rgba(255,0,0,0.4); }
+        h2 { font-size: 24px; margin-bottom: 15px; }
+        .leves h2 { color: #0ff; text-shadow: 0 0 5px #0ff; }
+        .graves h2 { color: #ff0; text-shadow: 0 0 5px #ff0; }
+        .supergraves h2 { color: #f00; text-shadow: 0 0 5px #f00; }
+        ul { list-style: none; padding: 0; }
+        li {
+            color: #fff;
+            font-size: 17px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        li strong { font-size: 18px; }
+        .leves li strong { color: #0ff; }
+        .graves li strong { color: #ff0; }
+        .supergraves li strong { color: #f00; }
+        .dato {
+            background: rgba(0,0,0,0.5);
+            border: 2px solid #fff;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 30px;
+        }
+        .dato p { color: #fff; font-size: 20px; }
+        .dato span { color: #ff0; font-size: 26px; font-weight: bold; text-shadow: 0 0 10px #ff0; }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <a href="usuario.html" class="volver">⬅️ Volver al Inicio</a>
+        <h1>💰 Multas y Sanciones</h1>
+
+        <div class="categoria leves">
+            <h2>🔵 Faltas Leves</h2>
+            <ul>
+                <li>No respetar el semáforo en rojo — <strong>$720</strong></li>
+                <li>Conducir con licencia vencida — <strong>$600</strong></li>
+                <li>Conducir sin licencia — <strong>$1,200</strong></li>
+            </ul>
+        </div>
+
+        <div class="categoria graves">
+            <h2>🟡 Faltas Graves</h2>
+            <ul>
+                <li>Estacionarse en lugar prohibido — multa desde <strong>$800</strong></li>
+                <li>Exceso de velocidad — multa desde <strong>$1,000</strong></li>
+            </ul>
+        </div>
+
+        <div class="categoria supergraves">
+            <h2>🔴 Faltas Super Graves</h2>
+            <ul>
+                <li>Circular en sentido contrario — multa de <strong>$2,000</strong></li>
+                <li>Circular en estado de ebriedad — multa de <strong>$2,500 a $3,000</strong> + <strong>20 horas</strong> de trabajo comunitario</li>
+            </ul>
+        </div>
+
+        <div class="dato">
+            <p>Total de faltas registradas: <span>187</span> de 120 permitidas</p>
+        </div>
+    </div>
+</body>
+</html>

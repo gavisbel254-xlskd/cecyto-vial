@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estadísticas 📊 | CECyTO VIAL</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            background: linear-gradient(rgba(30,0,60,0.85), rgba(0,0,0,0.9)), url('https://tse4.mm.bing.net/th/id/OIP.C0RfRwoRox6D2EUKx04vYAHaEu?r=0&pid=Api&h=220&P=0');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .contenedor { max-width: 900px; margin: 0 auto; }
+        .cabecera { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; flex-wrap: wrap; }
+        h2 { color: #ff00ff; font-size: 28px; text-shadow: 0 0 10px #ff00ff; }
+        .volver { padding: 8px 20px; background: transparent; border: 2px solid #0ff; color: #0ff; text-decoration: none; font-weight: bold; border-radius: 8px; transition: all 0.3s ease; }
+        .volver:hover { background: #0ff; color: #000; box-shadow: 0 0 15px #0ff; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .tarjeta {
+            background: rgba(0,0,0,0.6);
+            border: 2px solid #ff00ff;
+            border-radius: 15px;
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: 0 0 15px rgba(255,0,255,0.15);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .tarjeta:hover {
+            transform: scale(1.03);
+            border-color: #0ff;
+        }
+        .tarjeta .numero { font-size: 42px; font-weight: bold; color: #0ff; margin-bottom: 10px; text-shadow: 0 0 10px #0ff; }
+        .tarjeta .etiqueta { color: #fff; font-size: 15px; }
+        .tarjeta .sub { color: #888; font-size: 12px; margin-top: 5px; }
+
+        /* Ventana de detalles */
+        .detalles {
+            background: rgba(0,0,0,0.8);
+            border: 2px solid #0ff;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+            display: none;
+        }
+        .detalles.activo { display: block; }
+        .detalles h3 { color: #0ff; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .cerrar {
+            background: transparent;
+            border: 1px solid #f66;
+            color: #f66;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .cerrar:hover { background: #f66; color: #000; }
+        .lista { max-height: 300px; overflow-y: auto; }
+        .item { padding: 10px; border-bottom: 1px solid #333; color: #ccc; }
+        .item strong { color: #fff; }
+        .cargando { color: #0ff; text-align: center; padding: 20px; }
+        .vacio { color: #666; text-align: center; padding: 20px; }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <div class="cabecera">
+            <h2>📊 Estadísticas del Sistema</h2>
+            <a href="admin.html" class="volver">⬅️ Volver</a>
+        </div>
+        
+        <div id="contenidoEstadisticas">
+            <div class="cargando">Cargando datos...</div>
+        </div>
+
+        <!-- Ventana que se abre al hacer clic -->
+        <div id="panelDetalles" class="detalles">
+            <h3 id="tituloDetalles">
+                <span></span>
+                <button class="cerrar" onclick="cerrarDetalles()">✕ Cerrar</button>
+            </h3>
+            <div id="contenidoDetalles" class="lista"></div>
+        </div>
+    </div>
+
+    <script>
+        let datosUsuarios = [];
+        let datosContenido = [];
+        let datosSugerencias = [];
+
+        async function cargarEstadisticas() {
+            try {
+                // Contar y traer Usuarios
+                const { count: totalUsuarios, data: listaUsuarios, error: e1 } = await supabaseClient
+                    .from('usuarios').select('*');
+                
+                // Contar y traer Contenido
+                const { count: totalContenido, data: listaContenido, error: e2 } = await supabaseClient
+                    .from('contenido').select('*');
+                
+                // Contar y traer Sugerencias
+                const { count: totalSugerencias, data: listaSugerencias, error: e3 } = await supabaseClient
+                    .from('sugerencias').select('*').order('fecha', { ascending: false });
+
+                datosUsuarios = listaUsuarios || [];
+                datosContenido = listaContenido || [];
+                datosSugerencias = listaSugerencias || [];
+
+                const totalAdmins = datosUsuarios.filter(u => u.tipo_usuario === 'admin').length;
+
+                document.getElementById('contenidoEstadisticas').innerHTML = `
+                    <div class="grid">
+                        <div class="tarjeta" onclick="mostrarUsuarios()">
+                            <div class="numero">${totalUsuarios || 0}</div>
+                            <div class="etiqueta">👤 Usuarios</div>
+                            <div class="sub">Cuentas registradas</div>
+                        </div>
+                        <div class="tarjeta" onclick="mostrarContenido()">
+                            <div class="numero">${totalContenido || 0}</div>
+                            <div class="etiqueta">📖 Contenido</div>
+                            <div class="sub">Secciones publicadas</div>
+                        </div>
+                        <div class="tarjeta" onclick="mostrarSugerencias()">
+                            <div class="numero">${totalSugerencias || 0}</div>
+                            <div class="etiqueta">💬 Sugerencias</div>
+                            <div class="sub">Mensajes recibidos</div>
+                        </div>
+                        <div class="tarjeta" onclick="mostrarAdmins()">
+                            <div class="numero">${totalAdmins}</div>
+                            <div class="etiqueta">🛡️ Administradores</div>
+                            <div class="sub">Con acceso total</div>
+                        </div>
+                    </div>
+                `;
+            } catch (err) {
+                console.error('Error:', err);
+                document.getElementById('contenidoEstadisticas').innerHTML = `<p style="color:#f66;text-align:center">Error al cargar datos</p>`;
+            }
+        }
+
+        function abrirDetalles(titulo, html) {
+            document.querySelector('#tituloDetalles span').textContent = titulo;
+            document.getElementById('contenidoDetalles').innerHTML = html;
+            document.getElementById('panelDetalles').classList.add('activo');
+        }
+
+        function cerrarDetalles() {
+            document.getElementById('panelDetalles').classList.remove('activo');
+        }
+
+        function mostrarUsuarios() {
+            if (datosUsuarios.length === 0) {
+                abrirDetalles('👤 Lista de Usuarios', '<p class="vacio">No hay usuarios registrados</p>');
+                return;
+            }
+            const html = datosUsuarios.map(u => `
+                <div class="item">
+                    <strong>${escapeHtml(u.nombre || u.usuario || 'Sin nombre')}</strong><br>
+                    Tipo: ${u.tipo_usuario === 'admin' ? '🛡️ Administrador' : '👤 Usuario'}<br>
+                    <small>Registrado: ${u.fecha_registro ? new Date(u.fecha_registro).toLocaleDateString('es-MX') : 'Sin fecha'}</small>
+                </div>
+            `).join('');
+            abrirDetalles('👤 Lista de Usuarios', html);
+        }
+
+        function mostrarContenido() {
+            if (datosContenido.length === 0) {
+                abrirDetalles('📖 Contenido Publicado', '<p class="vacio">No hay contenido publicado</p>');
+                return;
+            }
+            const html = datosContenido.map(c => `
+                <div class="item">
+                    <strong>${escapeHtml(c.titulo || 'Sin título')}</strong><br>
+                    Categoría: ${escapeHtml(c.categoria || 'Sin categoría')}<br>
+                    <small>Descripción: ${escapeHtml(c.descripcion || 'Sin descripción').substring(0,50)}...</small>
+                </div>
+            `).join('');
+            abrirDetalles('📖 Contenido Publicado', html);
+        }
+
+        function mostrarSugerencias() {
+            if (datosSugerencias.length === 0) {
+                abrirDetalles('💬 Sugerencias Recibidas', '<p class="vacio">No hay sugerencias recibidas</p>');
+                return;
+            }
+            const html = datosSugerencias.map(s => `
+                <div class="item">
+                    <strong>${escapeHtml(s.nombre || 'Anónimo')}</strong><br>
+                    ${escapeHtml(s.mensaje)}<br>
+                    <small>Fecha: ${s.fecha ? new Date(s.fecha).toLocaleDateString('es-MX') : 'Sin fecha'}</small>
+                </div>
+            `).join('');
+            abrirDetalles('💬 Sugerencias Recibidas', html);
+        }
+
+        function mostrarAdmins() {
+            const admins = datosUsuarios.filter(u => u.tipo_usuario === 'admin');
+            if (admins.length === 0) {
+                abrirDetalles('🛡️ Administradores', '<p class="vacio">No hay administradores registrados</p>');
+                return;
+            }
+            const html = admins.map(a => `
+                <div class="item">
+                    <strong>${escapeHtml(a.nombre || a.usuario || 'Admin')}</strong><br>
+                    🛡️ Cuenta con acceso completo al sistema
+                </div>
+            `).join('');
+            abrirDetalles('🛡️ Administradores', html);
+        }
+
+        function escapeHtml(t) {
+            if (!t) return '';
+            const div = document.createElement('div');
+            div.textContent = t;
+            return div.innerHTML;
+        }
+
+        cargarEstadisticas();
+    </script>
+</body>
+</html>

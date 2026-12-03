@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estadísticas 📊 | CECyTO VIAL</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            background: linear-gradient(rgba(0,30,60,0.8), rgba(0,0,0,0.9)), url('https://tse1.mm.bing.net/th/id/OIP.C0RfRwoRox6D2EUKx04vYAHaEu?r=0&pid=Api&h=220&P=0');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+        .contenedor { max-width: 1000px; margin: 0 auto; }
+        .volver {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid #0ff;
+            color: #0ff;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 8px #0ff;
+            margin-bottom: 30px;
+        }
+        .volver:hover { background: #0ff; color: #000; box-shadow: 0 0 20px #0ff; }
+        h1 {
+            color: #ff00ff;
+            text-align: center;
+            font-size: 38px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #ff00ff;
+        }
+        .descripcion {
+            color: #ccc;
+            text-align: center;
+            font-size: 17px;
+            margin-bottom: 40px;
+        }
+        .cuadricula {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .tarjeta-dato {
+            background: rgba(0,0,0,0.6);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .tarjeta-dato:hover { transform: translateY(-5px); }
+        .tarjeta-dato:nth-child(1) { border: 2px solid #0ff; box-shadow: 0 0 12px #0ff; }
+        .tarjeta-dato:nth-child(2) { border: 2px solid #ff0; box-shadow: 0 0 12px #ff0; }
+        .tarjeta-dato:nth-child(3) { border: 2px solid #0f0; box-shadow: 0 0 12px #0f0; }
+        .tarjeta-dato:nth-child(4) { border: 2px solid #f00; box-shadow: 0 0 12px #f00; }
+        .numero { font-size: 42px; font-weight: bold; margin-bottom: 5px; }
+        .tarjeta-dato:nth-child(1) .numero { color: #0ff; text-shadow: 0 0 8px #0ff; }
+        .tarjeta-dato:nth-child(2) .numero { color: #ff0; text-shadow: 0 0 8px #ff0; }
+        .tarjeta-dato:nth-child(3) .numero { color: #0f0; text-shadow: 0 0 8px #0f0; }
+        .tarjeta-dato:nth-child(4) .numero { color: #f00; text-shadow: 0 0 8px #f00; }
+        .etiqueta { color: #aaa; font-size: 15px; }
+        .grafico-contenedor {
+            background: rgba(0,0,0,0.6);
+            border: 2px solid #ff00ff;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 0 15px rgba(255,0,255,0.2);
+            margin-bottom: 30px;
+        }
+        .grafico-contenedor h2 { color: #ff00ff; font-size: 20px; margin-bottom: 25px; text-shadow: 0 0 5px #ff00ff; }
+        .barra-item { margin-bottom: 18px; }
+        .barra-etiqueta { display: flex; justify-content: space-between; color: #fff; font-size: 15px; margin-bottom: 6px; }
+        .barra-fondo { height: 26px; background: rgba(255,255,255,0.1); border-radius: 6px; overflow: hidden; }
+        .barra-relleno { height: 100%; border-radius: 6px; transition: width 1s ease; }
+        .barra-azul { background: linear-gradient(90deg, #0088aa, #0ff); }
+        .barra-amarillo { background: linear-gradient(90deg, #aa8800, #ff0); }
+        .barra-verde { background: linear-gradient(90deg, #008800, #0f0); }
+        .barra-rojo { background: linear-gradient(90deg, #880000, #f00); }
+        .nota-final {
+            background: rgba(0,0,0,0.5);
+            border: 1px solid #ffffff33;
+            border-radius: 10px;
+            padding: 20px;
+            color: #ccc;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <a href="usuario.html" class="volver">⬅️ Volver al Inicio</a>
+
+        <h1>📊 Estadísticas de Seguridad Vial</h1>
+        <p class="descripcion">Datos recopilados sobre incidencias y cumplimiento en Villa Victoria</p>
+
+        <div class="cuadricula">
+            <div class="tarjeta-dato">
+                <div class="numero">187</div>
+                <div class="etiqueta">Faltas registradas este mes</div>
+            </div>
+            <div class="tarjeta-dato">
+                <div class="numero">72%</div>
+                <div class="etiqueta">Uso correcto del cinturón</div>
+            </div>
+            <div class="tarjeta-dato">
+                <div class="numero">1,240</div>
+                <div class="etiqueta">Personas capacitadas</div>
+            </div>
+            <div class="tarjeta-dato">
+                <div class="numero">-15%</div>
+                <div class="etiqueta">Reducción de accidentes</div>
+            </div>
+        </div>
+
+        <div class="grafico-contenedor">
+            <h2>📈 Tipos de Infracción</h2>
+            
+            <div class="barra-item">
+                <div class="barra-etiqueta"><span>🔵 Exceso de velocidad</span><span>45%</span></div>
+                <div class="barra-fondo"><div class="barra-relleno barra-azul" style="width:45%"></div></div>
+            </div>
+            <div class="barra-item">
+                <div class="barra-etiqueta"><span>🟡 Sin cinturón de seguridad</span><span>22%</span></div>
+                <div class="barra-fondo"><div class="barra-relleno barra-amarillo" style="width:22%"></div></div>
+            </div>
+            <div class="barra-item">
+                <div class="barra-etiqueta"><span>🟢 Uso de celular al conducir</span><span>18%</span></div>
+                <div class="barra-fondo"><div class="barra-relleno barra-verde" style="width:18%"></div></div>
+            </div>
+            <div class="barra-item">
+                <div class="barra-etiqueta"><span>🔴 Semáforo en rojo</span><span>15%</span></div>
+                <div class="barra-fondo"><div class="barra-relleno barra-rojo" style="width:15%"></div></div>
+            </div>
+        </div>
+
+        <div class="nota-final">
+            <strong>📝 Nota:</strong> Estos datos reflejan el trabajo de observación realizado por el equipo de CECyTO VIAL. 
+            El objetivo principal es crear conciencia y reducir las infracciones más comunes en nuestro municipio. 
+            ¡Por una Villa Victoria más segura para todos! 🚦
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cuestionario Vial 🚦 | CECyTO VIAL</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            background: linear-gradient(rgba(0,20,0,0.85), rgba(0,0,0,0.9)), url('https://tse4.mm.bing.net/th/id/OIP.VMPdVcNOxXrXRal9vzFwoQHaE7?r=0&pid=Api&h=220&P=0');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+        .contenedor { max-width: 800px; margin: 0 auto; }
+        .volver {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid #0ff;
+            color: #0ff;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 8px #0ff;
+            margin-bottom: 30px;
+        }
+        .volver:hover { background: #0ff; color: #000; box-shadow: 0 0 20px #0ff; }
+        h1 {
+            color: #0f0;
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #0f0;
+        }
+        .instruccion {
+            color: #fff;
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 35px;
+        }
+        .pregunta {
+            background: rgba(0,0,0,0.6);
+            border: 2px solid #0f0;
+            border-radius: 15px;
+            padding: 25px 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 0 10px rgba(0,255,0,0.15);
+        }
+        .pregunta h3 {
+            color: #ff0;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        .opcion {
+            display: block;
+            padding: 12px 15px;
+            margin: 10px 0;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 8px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .opcion:hover {
+            border-color: #0f0;
+            background: rgba(0,255,0,0.08);
+        }
+        input[type="radio"] {
+            margin-right: 12px;
+            transform: scale(1.2);
+        }
+        .correcta {
+            background: rgba(0,255,0,0.15);
+            border-color: #0f0;
+        }
+        .incorrecta {
+            background: rgba(255,0,0,0.15);
+            border-color: #f00;
+        }
+        .btn-enviar {
+            display: block;
+            width: 100%;
+            max-width: 350px;
+            margin: 30px auto;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #0f0, #0a0);
+            color: #000;
+            font-size: 19px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(0,255,0,0.4);
+            transition: all 0.3s ease;
+        }
+        .btn-enviar:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(0,255,0,0.6);
+        }
+        .resultado {
+            background: rgba(0,0,0,0.7);
+            border: 3px solid #0ff;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin-top: 30px;
+            display: none;
+        }
+        .resultado h2 {
+            color: #0ff;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+        .resultado p {
+            color: #fff;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        .puntuacion {
+            font-size: 42px;
+            font-weight: bold;
+            color: #0f0;
+            margin: 15px 0;
+        }
+        .explicacion {
+            color: #aaa;
+            font-size: 14px;
+            margin-top: 8px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <a href="usuario.html" class="volver">⬅️ Volver al Inicio</a>
+        
+        <h1>📝 Cuestionario de Educación Vial</h1>
+        <p class="instruccion">Selecciona la respuesta correcta y presiona "Enviar Respuestas" al finalizar</p>
+
+        <form id="formCuestionario">
+            <!-- Pregunta 1 -->
+            <div class="pregunta" id="p1">
+                <h3>1. ¿Qué debes hacer cuando el semáforo está en luz roja?</h3>
+                <label class="opcion">
+                    <input type="radio" name="p1" value="a"> Acelerar para cruzar rápido
+                </label>
+                <label class="opcion">
+                    <input type="radio" name="p1" value="b"> Detenerse completamente antes de la línea de detención
+                </label>
+                <label class="opcion">
+                    <input type="radio" name="p1" value="c"> Continuar si no vienen autos
+                </label>
+                <div class="explicacion" id="exp1"></div>
+            </div>
+
+            <!-- Pregunta 2 -->
+            <div class="pregunta" id="p2">
+                <h3>2. ¿Qué significa la luz amarilla del semáforo?</h3>
+                <label class="opcion">
+                    <input type="radio" name="p2" value="a"> Acelerar al máximo
+                </label>
+                <label class="opcion">
+                    <input type="radio" name="p2" value="b"> Precaución, la señal está por cambiar
+                </label>
+                <label class="opcion">
+                    <input type="radio" name="p2" value="c"> No importa, sigo avanzando
+                </label>
+                <div class="explicacion" id="exp2"></div>
+            </div>
+
+            <!-- Pregunta 3 -->
+            <div class="pregunta" id="p3">
+                <h3>3. ¿Quién tiene preferencia de paso en una intersección?</h3>
+                <label class="opcion">
+                    <input type="radio" name="p3" value="a"> El vehículo más grande
+                </label>
+                <label class="opcion">
+                    <input type="radio" name="p3" value="b"> El que llega por la derecha si llega al mismo tiempo
+                </label>
+                <label class="opcion">
+                    <input type="radio" name="p3" value="c"> El que va más rápido
+                </label>
+                <div class="explicacion" id="exp3"></div>
+            </div>
+
+            <!-- Pregunta 4 -->
+            <div class="pregunta" id="p4">
+                <h3>4. ¿Qué significa una señal de tránsito de color rojo con un círculo y una barra?</h3>
+                <label class="opcion">
+                    <input type="radio" name="p4" value="a"> Información
+                </label>
+                <label class="opcion">
+                    <input type="radio" name="p4" value="b"> Prohibición
+                </label>
+                <label class="opcion">
+                    <input type="radio" name="p4" value="c"> Advertencia
+                </label>
+                <div class="explicacion" id="exp4"></div>
+            </div>
+
+            <!-- Pregunta 5 -->
+            <div class="pregunta" id="p5">
+                <h3>5. ¿En qué lado de la vía debes circular?</h3>
+                <label class="opcion">
+                    <input type="radio" name="p5" value="a"> Por el centro
+                </label>
+                <label class="opcion">
+                    <input type="radio" name="p5" value="b"> Por la derecha
+                </label>
+                <label class="opcion">
+                    <input type="radio" name="p5" value="c"> Por la izquierda
+                </label>
+                <div class="explicacion" id="exp5"></div>
+            </div>
+
+            <!-- Pregunta 6 -->
+            <div class="pregunta" id="p6">
+                <h3>6. ¿Qué distancia debes mantener del vehículo de enfrente?</h3>
+                <label class="opcion">
+                    <input type="radio" name="p6" value="a"> Lo más cerca posible
+                </label>
+                <label class="opcion">
+                    <input type="radio" name="p6" value="b"> Suficiente para detenerse con seguridad
+                </label>
+                <label class="opcion">
+                    <input type="radio" name="p6" value="c"> No importa mientras veas sus llantas
+                </label>
+                <div class="explicacion" id="exp6"></div>
+            </div>
+
+            <!-- Pregunta 7 -->
+            <div class="pregunta" id="p7">
+                <h3>7. ¿Cuándo está permitido usar el claxon?</h3>
+                <label class="opcion">
+                    <input type="radio" name="p7" value="a"> Para apurar a quien va lento
+                </label>
+                <label class="opcion">
+                    <input type="radio" name="p7" value="b"> Solo para evitar un accidente
+                </label>
+                <label class="opcion">
+                    <input type="radio" name="p7" value="c"> Para saludar a conocidos
+                </label>
+                <div class="explicacion" id="exp7"></div>
+            </div>
+
+            <!-- Pregunta 8 -->
+            <div class="pregunta" id="p8">
+                <h3>8. ¿Qué debes hacer si no hay acera disponible?</h3>
+                <label class="opcion">
+                    <input type="radio" name="p8" value="a"> Caminar por el lado izquierdo, de frente al tráfico
+                </label>
+                <label class="opcion">
+                    <input type="radio" name="p8" value="b"> Caminar por el lado derecho
+                </label>
+                <label class="opcion">
+                    <input type="radio" name="p8" value="c"> Camina pegado al carril
+                </label>
+                <div class="explicacion" id="exp8"></div>
+            </div>
+
+            <button type="button" class="btn-enviar" onclick="calcularResultado()">✅ Enviar Respuestas</button>
+        </form>
+
+        <!-- Resultado -->
+        <div class="resultado" id="cajaResultado">
+            <h2>🎉 Resultado del Cuestionario</h2>
+            <p>Respuestas correctas:</p>
+            <div class="puntuacion" id="puntuacion">0 / 8</div>
+            <p id="mensajeFinal"></p>
+            <button type="button" class="btn-enviar" style="font-size:16px; margin-top:20px;" onclick="reiniciarCuestionario()">🔄 Intentar de Nuevo</button>
+        </div>
+    </div>
+
+    <script>
+        // Respuestas correctas
+        const respuestasCorrectas = {
+            p1: 'b',
+            p2: 'b',
+            p3: 'b',
+            p4: 'b',
+            p5: 'b',
+            p6: 'b',
+            p7: 'b',
+            p8: 'a'
+        };
+
+        const explicaciones = {
+            p1: '✅ Debes detenerte completamente antes de la línea de detención y esperar a que cambie a verde.',
+            p2: '✅ Luz amarilla = precaución. Reduce la velocidad y prepárate para detenerte.',
+            p3: '✅ Si dos vehículos llegan al mismo tiempo a una intersección, cede el paso al que viene por tu derecha.',
+            p4: '✅ Las señales rojas con círculo y barra indican PROHIBICIÓN.',
+            p5: '✅ En México, la circulación es por la derecha.',
+            p6: '✅ Mantén distancia suficiente para poder frenar si el vehículo de enfrente se detiene.',
+            p7: '✅ El claxon solo debe usarse para prevenir accidentes, no para apurar.',
+            p8: '✅ Si no hay acera, camina de frente al tráfico (lado izquierdo) para ver los vehículos que se acercan.'
+        };
+
+        function calcularResultado() {
+            let puntaje = 0;
+            const totalPreguntas = 8;
+
+            for (let i = 1; i <= totalPreguntas; i++) {
+                const nombreP = 'p' + i;
+                const seleccion = document.querySelector('input[name="' + nombreP + '"]:checked');
+                const cajaPregunta = document.getElementById('p' + i);
+                const cajaExplicacion = document.getElementById('exp' + i);
+
+                // Quitar clases anteriores
+                cajaPregunta.classList.remove('correcta', 'incorrecta');
+                
+                if (seleccion) {
+                    if (seleccion.value === respuestasCorrectas[nombreP]) {
+                        puntaje++;
+                        cajaPregunta.classList.add('correcta');
+                    } else {
+                        cajaPregunta.classList.add('incorrecta');
+                    }
+                    cajaExplicacion.innerHTML = explicaciones[nombreP];
+                } else {
+                    cajaExplicacion.innerHTML = '⚠️ No seleccionaste respuesta';
+                    cajaExplicacion.style.color = '#f90';
+                }
+            }
+
+            // Mostrar resultado
+            document.getElementById('puntuacion').textContent = puntaje + ' / ' + totalPreguntas;
+            
+            const mensaje = document.getElementById('mensajeFinal');
+            if (puntaje === totalPreguntas) {
+                mensaje.textContent = '🏆 ¡Excelente! Conoces muy bien las normas viales.';
+                mensaje.style.color = '#0f0';
+            } else if (puntaje >= 5) {
+                mensaje.textContent = '👍 ¡Bien hecho! Pero revisa las respuestas incorrectas.';
+                mensaje.style.color = '#ff0';
+            } else {
+                mensaje.textContent = '📖 Sigue aprendiendo. Revisa las explicaciones y vuelve a intentarlo.';
+                mensaje.style.color = '#f90';
+            }
+
+            document.getElementById('cajaResultado').style.display = 'block';
+            document.getElementById('cajaResultado').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function reiniciarCuestionario() {
+            document.getElementById('formCuestionario').reset();
+            document.getElementById('cajaResultado').style.display = 'none';
+            
+            for (let i = 1; i <= 8; i++) {
+                document.getElementById('p' + i).classList.remove('correcta', 'incorrecta');
+                document.getElementById('exp' + i).innerHTML = '';
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

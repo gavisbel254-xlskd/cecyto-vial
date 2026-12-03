@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agregar Contenido ➕ | CECyTO VIAL</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            background: linear-gradient(rgba(30,0,60,0.85), rgba(0,0,0,0.9)), url('https://tse4.mm.bing.net/th/id/OIP.C0RfRwoRox6D2EUKx04vYAHaEu?r=0&pid=Api&h=220&P=0');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .contenedor { max-width: 700px; margin: 0 auto; }
+        .cabecera {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        h2 { color: #ff00ff; font-size: 28px; text-shadow: 0 0 10px #ff00ff; }
+        .volver {
+            padding: 8px 20px;
+            background: transparent;
+            border: 2px solid #0ff;
+            color: #0ff;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .volver:hover { background: #0ff; color: #000; box-shadow: 0 0 15px #0ff; }
+        .tarjeta {
+            background: rgba(0,0,0,0.6);
+            border: 2px solid #ff00ff;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 0 15px rgba(255,0,255,0.15);
+        }
+        label {
+            color: #0ff;
+            font-size: 16px;
+            display: block;
+            margin-bottom: 8px;
+            margin-top: 15px;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid #ff00ff;
+            color: #fff;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background: transparent;
+            border: 2px solid #0f0;
+            color: #0f0;
+            font-size: 17px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: all 0.3s ease;
+        }
+        button:hover { background: #0f0; color: #000; box-shadow: 0 0 15px #0f0; }
+        .mensaje { margin-top: 20px; padding: 12px; border-radius: 8px; text-align: center; display: none; }
+        .exito { background: rgba(0,255,0,0.1); border: 1px solid #0f0; color: #0f0; }
+        .error { background: rgba(255,0,0,0.1); border: 1px solid #f00; color: #f66; }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <div class="cabecera">
+            <h2>➕ Agregar Contenido</h2>
+            <a href="admin.html" class="volver">⬅️ Volver</a>
+        </div>
+        <div class="tarjeta">
+            <form id="formAgregar">
+                <label>Título:</label>
+                <input type="text" id="titulo" required placeholder="Escribe el título...">
+
+                <label>Descripción:</label>
+                <textarea id="descripcion" rows="5" placeholder="Escribe la información..."></textarea>
+
+                <label>Imagen URL (opcional):</label>
+                <input type="text" id="imagen_url" placeholder="https://ejemplo.com/imagen.jpg">
+
+                <label>Categoría:</label>
+                <select id="categoria" required>
+                    <option value="">Selecciona una categoría</option>
+                    <option value="senalamiento">Señalamiento Vial</option>
+                    <option value="reglamento">Reglamento</option>
+                    <option value="semaforos">Semáforos</option>
+                    <option value="multas">Multas</option>
+                    <option value="otros">Otros</option>
+                </select>
+
+                <button type="submit">💾 Guardar Contenido</button>
+                <div id="msgExito" class="mensaje exito">✅ ¡Contenido agregado correctamente!</div>
+                <div id="msgError" class="mensaje error"></div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('formAgregar').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const titulo = document.getElementById('titulo').value.trim();
+            const descripcion = document.getElementById('descripcion').value.trim();
+            const imagen_url = document.getElementById('imagen_url').value.trim() || null;
+            const categoria = document.getElementById('categoria').value;
+            const usuario_id = localStorage.getItem('usuario_id') || null;
+
+            const { error } = await supabaseClient.from('contenido').insert([{
+                titulo, descripcion, imagen_url, categoria, creado_por: usuario_id
+            }]);
+
+            if (error) {
+                document.getElementById('msgError').textContent = '❌ Error: ' + error.message;
+                document.getElementById('msgError').style.display = 'block';
+                setTimeout(() => document.getElementById('msgError').style.display = 'none', 5000);
+            } else {
+                document.getElementById('msgExito').style.display = 'block';
+                this.reset();
+                setTimeout(() => document.getElementById('msgExito').style.display = 'none', 5000);
+            }
+        });
+    </script>
+</body>
+</html>

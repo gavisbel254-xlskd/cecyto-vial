@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería 🖼️ | CECYTO VIAL</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            background: linear-gradient(rgba(30,0,60,0.85), rgba(0,0,0,0.9)), url('https://tse4.mm.bing.net/th/id/OIP.C0RfRwoRox6D2EUKx04vYAHaEu?r=0&pid=Api&h=220&P=0');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .contenedor { max-width: 1200px; margin: 0 auto; text-align: center; }
+        .volver {
+            display: inline-block;
+            padding: 10px 25px;
+            background: transparent;
+            border: 2px solid #0ff;
+            color: #0ff;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 8px #0ff;
+            transition: all 0.3s ease;
+        }
+        .volver:hover { background: #0ff; color: #000; box-shadow: 0 0 20px #0ff; }
+        h1 {
+            color: #ff00ff;
+            font-size: 36px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #ff00ff;
+        }
+        .subtitulo {
+            color: #ccc;
+            font-size: 16px;
+            margin-bottom: 40px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        .foto-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            transition: transform 0.3s ease;
+        }
+        .foto-btn:hover { transform: scale(1.05); }
+        .foto-contenedor {
+            border: 3px solid #ff00ff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(255,0,255,0.3);
+        }
+        .foto-contenedor img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+        .etiqueta {
+            background: rgba(0,0,0,0.8);
+            padding: 12px;
+            color: #fff;
+            font-size: 14px;
+            border-top: 2px solid #ff00ff;
+            line-height: 1.4;
+        }
+        /* Ventana emergente */
+        .modal-fondo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+        .modal-fondo.activo { display: flex; }
+        .modal {
+            background: rgba(0,0,0,0.92);
+            border: 3px solid #ff00ff;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 520px;
+            width: 90%;
+            box-shadow: 0 0 30px #ff00ff;
+            animation: aparecer 0.3s ease;
+        }
+        @keyframes aparecer {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .modal h3 {
+            color: #ff00ff;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+        .modal p {
+            color: #fff;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+        .cerrar-modal {
+            padding: 10px 30px;
+            background: transparent;
+            border: 2px solid #0ff;
+            color: #0ff;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .cerrar-modal:hover { background: #0ff; color: #000; }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <a href="usuario.html" class="volver">⬅️ Volver al Inicio</a>
+
+        <h1>🖼️ Galería de Imágenes</h1>
+        <p class="subtitulo">Fotografías de la Planificación, Elaboración y Chequeo de pruebas finales<br><strong>👉 Toca cada foto para ver la descripción</strong></p>
+
+        <div class="grid">
+            <!-- Foto 1 -->
+            <button class="foto-btn" onclick="abrirModal('modal1')">
+                <div class="foto-contenedor">
+                    <img src="gabo.jpg" alt="Gabriel Velázquez Castro">
+                    <div class="etiqueta">💻 Frontend - Gabriel Velázquez Castro</div>
+                </div>
+            </button>
+
+            <!-- Foto 2 -->
+            <button class="foto-btn" onclick="abrirModal('modal2')">
+                <div class="foto-contenedor">
+                    <img src="angel.jpg" alt="Angel David Florencio Carbajal">
+                    <div class="etiqueta">👨‍💻 Programador - Angel David Florencio Carbajal</div>
+                </div>
+            </button>
+
+            <!-- Foto 3 -->
+            <button class="foto-btn" onclick="abrirModal('modal3')">
+                <div class="foto-contenedor">
+                    <img src="jose.jpg" alt="Jose Guadalupe Gonzalez Avila">
+                    <div class="etiqueta">🗄️ Base de Datos - Jose Guadalupe Gonzalez Avila</div>
+                </div>
+            </button>
+
+            <!-- Foto 4 -->
+            <button class="foto-btn" onclick="abrirModal('modal4')">
+                <div class="foto-contenedor">
+                    <img src="Yoav.jpg" alt="Yoav Mirasol Narciso">
+                    <div class="etiqueta">🎨 Diseño - Yoav Mirasol Narciso</div>
+                </div>
+            </button>
+
+            <!-- Foto 5 -->
+            <button class="foto-btn" onclick="abrirModal('modal5')">
+                <div class="foto-contenedor">
+                    <img src="Zaid.jpg" alt="Derek Zaid Aguilar Florencio">
+                    <div class="etiqueta">🔧 Pruebas/Soporte - Derek Zaid Aguilar Florencio</div>
+                </div>
+            </button>
+
+            <!-- Foto 6 -->
+            <button class="foto-btn" onclick="abrirModal('modal6')">
+                <div class="foto-contenedor">
+                    <img src="https://tse2.mm.bing.net/th/id/OIP.abUlwxzjG9v4YdoouvSiegHaE8?r=0&pid=Api&h=220&P=0" alt="Por una Villa Victoria más segura">
+                    <div class="etiqueta">🏙️ Por una Villa Victoria más segura</div>
+                </div>
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal 1 -->
+    <div id="modal1" class="modal-fondo" onclick="cerrarModal(event, 'modal1')">
+        <div class="modal" onclick="event.stopPropagation()">
+            <h3>💻 Gabriel Velázquez Castro</h3>
+            <p><strong>Rol:</strong> Desarrollador Frontend<br><br>
+            Se encargó del diseño visual, estructura y estilos de todas las páginas del proyecto. Trabajó con HTML5 y CSS para crear una interfaz moderna, atractiva y fácil de usar. Definió la identidad visual del sistema, asegurando que todo se vea ordenado y profesional.</p>
+            <button class="cerrar-modal" onclick="cerrarModal(null, 'modal1')">✓ Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Modal 2 -->
+    <div id="modal2" class="modal-fondo" onclick="cerrarModal(event, 'modal2')">
+        <div class="modal" onclick="event.stopPropagation()">
+            <h3>👨‍💻 Angel David Florencio Carbajal</h3>
+            <p><strong>Rol:</strong> Programador / Desarrollador Web<br><br>
+            Responsable de la lógica del sistema. Implementó el inicio de sesión, registro de usuarios, navegación entre secciones y el almacenamiento de información con JavaScript. Conectó todas las partes del proyecto para que funcionen como un solo sistema.</p>
+            <button class="cerrar-modal" onclick="cerrarModal(null,'modal2')">✓ Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Modal 3 -->
+    <div id="modal3" class="modal-fondo" onclick="cerrarModal(event, 'modal3')">
+        <div class="modal" onclick="event.stopPropagation()">
+            <h3>🗄️ Jose Guadalupe Gonzalez Avila</h3>
+            <p><strong>Rol:</strong> Administrador de Base de Datos<br><br>
+            Organizó y estructuró toda la información del proyecto: señalamientos viales, reglamentos, semáforos y multas. Aseguró que el contenido estuviera completo, bien clasificado y fuera fácil de consultar para todos los usuarios.</p>
+            <button class="cerrar-modal" onclick="cerrarModal(null,'modal3')">✓ Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Modal 4 -->
+    <div id="modal4" class="modal-fondo" onclick="cerrarModal(event, 'modal4')">
+        <div class="modal" onclick="event.stopPropagation()">
+            <h3>🎨 Yoav Mirasol Narciso</h3>
+            <p><strong>Rol:</strong> Diseño y Comunicación Visual<br><br>
+            Creó los elementos gráficos, el estilo de las páginas y la presentación visual del proyecto. Aportó las ideas creativas para que el sistema sea atractivo, claro y agradable de navegar. Definió los colores, iconos y la estética general de CECYTO VIAL.</p>
+            <button class="cerrar-modal" onclick="cerrarModal(null,'modal4')">✓ Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Modal 5 -->
+    <div id="modal5" class="modal-fondo" onclick="cerrarModal(event, 'modal5')">
+        <div class="modal" onclick="event.stopPropagation()">
+            <h3>🔧 Derek Zaid Aguilar Florencio</h3>
+            <p><strong>Rol:</strong> Pruebas y Soporte<br><br>
+            Verificó que todas las funciones del sistema trabajen correctamente. Probó cada sección, detectó errores y ayudó a corregirlos antes de presentar el proyecto. Aseguró que la información se muestre bien y que los botones funcionen sin problemas en cualquier dispositivo.</p>
+            <button class="cerrar-modal" onclick="cerrarModal(null,'modal5')">✓ Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Modal 6 -->
+    <div id="modal6" class="modal-fondo" onclick="cerrarModal(event, 'modal6')">
+        <div class="modal" onclick="event.stopPropagation()">
+            <h3>🏙️ Por una Villa Victoria más segura</h3>
+            <p><strong>Objetivo del Proyecto</strong><br><br>
+            Este proyecto nace con la finalidad de mejorar la educación vial en nuestra comunidad. CECYTO VIAL busca informar, educar y concientizar a los ciudadanos sobre el uso correcto de las señales de tránsito y las normas de circulación, contribuyendo así a una Villa Victoria más ordenada, respetuosa y segura para todos.</p>
+            <button class="cerrar-modal" onclick="cerrarModal(null,'modal6')">✓ Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        function abrirModal(id) {
+            document.getElementById(id).classList.add('activo');
+            document.body.style.overflow = 'hidden';
+        }
+        function cerrarModal(event, id) {
+            if (!event || event.target.id === id) {
+                document.getElementById(id).classList.remove('activo');
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reglamento Vial 📖 | CECyTO VIAL</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            background: linear-gradient(rgba(0,30,0,0.8), rgba(0,0,0,0.9)), url('https://edomex.quadratin.com.mx/www/wp-content/uploads/2020/04/D30E209F-D277-47D0-B6DF-31CC0DFDE607-1160x700.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+        .contenedor { max-width: 900px; margin: 0 auto; }
+        .volver {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid #0f0;
+            color: #0f0;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 8px #0f0;
+            margin-bottom: 30px;
+        }
+        .volver:hover { background: #0f0; color: #000; box-shadow: 0 0 20px #0f0; }
+        .tarjeta {
+            background: rgba(0,0,0,0.6);
+            border: 2px solid #0f0;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 0 15px #0f0, inset 0 0 20px rgba(0,255,0,0.1);
+            animation: aparecer 0.8s ease-out;
+            text-align: center;
+        }
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1 {
+            color: #0f0;
+            font-size: 38px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px #0f0;
+        }
+        p { color: #fff; font-size: 20px; margin-bottom: 25px; line-height: 1.8; }
+        ul { list-style: none; padding: 0; text-align: left; margin-bottom: 35px; }
+        li {
+            color: #fff;
+            font-size: 18px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0,255,0,0.2);
+            transition: padding-left 0.3s ease;
+        }
+        li:hover { padding-left: 15px; color: #0f0; }
+        li::before { content: '✓ '; color: #0f0; font-weight: bold; text-shadow: 0 0 5px #0f0; }
+        img { width: 100%; border-radius: 12px; margin: 25px 0; box-shadow: 0 0 10px rgba(0,255,0,0.3); }
+        
+        /* Botón del reglamento */
+        .btn-reglamento {
+            display: inline-block;
+            padding: 16px 35px;
+            background: linear-gradient(135deg, #0f0, #0c0);
+            color: #000;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,255,0,0.4);
+            transition: all 0.3s ease;
+        }
+        .btn-reglamento:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px rgba(0,255,0,0.6);
+        }
+        .btn-reglamento span {
+            display: block;
+            font-size: 13px;
+            font-weight: normal;
+            margin-top: 5px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <a href="usuario.html" class="volver">⬅️ Volver al Inicio</a>
+        <div class="tarjeta">
+            <h1>📖 Reglamento Vial</h1>
+            <p>Es el conjunto de normas y leyes que regulan la circulación de vehículos y peatones en el municipio de Villa Victoria.</p>
+            <ul>
+                <li>Licencias y permisos para conducir</li>
+                <li>Normas de circulación en calles y carreteras</li>
+                <li>Señales de tránsito y su significado</li>
+                <li>Velocidades permitidas</li>
+                <li>Faltas, multas y sanciones</li>
+            </ul>
+            <img src="https://www.meganoticias.mx/uploads/noticias/cuerpo/entro-en-vigor-nuevo-reglamento-de-transito-del-edomex-17641175220.jpg" alt="Reglamento Vial">
+            
+            <a target="_blank" href="https://legislacion.edomex.gob.mx/sites/legislacion.edomex.gob.mx/files/files/pdf/rgl/vig/rglvig079.pdf" class="btn-reglamento">
+                📄 Ver Reglamento Completo
+                <span>PDF oficial del Gobierno del Estado de México</span>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

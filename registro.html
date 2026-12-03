@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Cuenta ✍️ | CECYTO VIAL</title>
+    <!-- ✅ Librería de Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            background: linear-gradient(rgba(0,30,60,0.8), rgba(0,0,0,0.9)), url('https://tse4.mm.bing.net/th/id/OIP.C0RfRwoRox6D2EUKx04vYAHaEu?r=0&pid=Api&h=220&P=0');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 30px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .contenedor { max-width: 450px; width: 100%; }
+        .tarjeta {
+            background: rgba(0,0,0,0.6);
+            border: 2px solid #ff00ff;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 0 15px #ff00ff, inset 0 0 20px rgba(255,0,255,0.1);
+            text-align: center;
+        }
+        .emoji { font-size: 50px; margin-bottom: 10px; }
+        h2 {
+            color: #ff00ff;
+            font-size: 26px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px #ff00ff;
+        }
+        label { color: #0ff; font-size: 17px; display: block; text-align: left; margin-bottom: 8px; }
+        input, select {
+            width: 100%;
+            padding: 14px;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid #0ff;
+            color: #fff;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            outline: none;
+        }
+        input:focus, select:focus {
+            border-color: #ff00ff;
+            box-shadow: 0 0 10px #ff00ff;
+        }
+        .codigo-admin {
+            display: none;
+            background: rgba(255,0,0,0.05);
+            border: 1px solid #f00;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .codigo-admin.mostrar { display: block; }
+        .ayuda { color: #888; font-size: 13px; margin-top: -10px; margin-bottom: 15px; text-align: left; }
+        button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            border: 2px solid #0f0;
+            color: #0f0;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 8px #0f0;
+        }
+        button:hover {
+            background: #0f0; color: #000;
+            box-shadow: 0 0 20px #0f0;
+        }
+        button:disabled { opacity: 0.5; cursor: not-allowed; }
+        .mensaje {
+            margin-top: 20px;
+            display: none;
+            padding: 12px;
+            border-radius: 8px;
+        }
+        .exito { color: #0f0; background: rgba(0,255,0,0.1); border: 1px solid #0f0; }
+        .error { color: #f66; background: rgba(255,0,0,0.1); border: 1px solid #f00; }
+        .enlace-login {
+            color: #0ff;
+            font-size: 15px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+        }
+        .enlace-login:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <div class="tarjeta">
+            <a href="login.html" class="enlace-login">← Ya tengo cuenta, volver a ingresar</a>
+            
+            <span class="emoji">✍️</span>
+            <h2>Crear Nueva Cuenta</h2>
+            
+            <label for="nuevoUsuario">Tu Nombre de Usuario:</label>
+            <input type="text" id="nuevoUsuario" placeholder="Elige un nombre...">
+
+            <label for="nuevaPass">Crea una Contraseña:</label>
+            <input type="password" id="nuevaPass" placeholder="Escribe una contraseña...">
+
+            <label for="tipoCuenta">Tipo de Cuenta:</label>
+            <select id="tipoCuenta" onchange="mostrarCodigoAdmin()">
+                <option value="usuario">👤 Usuario / Ciudadano</option>
+                <option value="admin">🛡️ Administrador</option>
+            </select>
+
+            <div class="codigo-admin" id="codigoAdmin">
+                <label for="codigoAcceso">🔑 Código de Administrador:</label>
+                <input type="password" id="codigoAcceso" placeholder="Escribe el código secreto...">
+                <p class="ayuda">Solo el equipo de administración conoce este código</p>
+            </div>
+
+            <button id="btnRegistrar" onclick="registrar()">✅ Crear mi cuenta</button>
+            
+            <div id="mensajeExito" class="mensaje exito">
+                ✅ ¡Cuenta creada con éxito! Redirigiendo al inicio de sesión...
+            </div>
+            <div id="mensajeError" class="mensaje error"></div>
+        </div>
+    </div>
+
+    <script>
+        const CODIGO_ADMIN_SECRETO = 'cecytovial2026';
+
+        function mostrarCodigoAdmin() {
+            const tipo = document.getElementById('tipoCuenta').value;
+            const caja = document.getElementById('codigoAdmin');
+            caja.classList.toggle('mostrar', tipo === 'admin');
+        }
+
+        async function registrar() {
+            const usuario = document.getElementById('nuevoUsuario').value.trim();
+            const pass = document.getElementById('nuevaPass').value;
+            const tipo = document.getElementById('tipoCuenta').value;
+            const codigo = document.getElementById('codigoAcceso').value;
+            const btn = document.getElementById('btnRegistrar');
+            const msgExito = document.getElementById('mensajeExito');
+            const msgError = document.getElementById('mensajeError');
+
+            // Ocultar mensajes anteriores
+            msgExito.style.display = 'none';
+            msgError.style.display = 'none';
+
+            // Validar campos
+            if (!usuario || !pass) {
+                msgError.textContent = '⚠️ Completa todos los campos';
+                msgError.style.display = 'block';
+                return;
+            }
+
+            // Validar código de admin
+            if (tipo === 'admin' && codigo !== CODIGO_ADMIN_SECRETO) {
+                msgError.textContent = '⚠️ Código de administrador incorrecto';
+                msgError.style.display = 'block';
+                return;
+            }
+
+            // Desactivar botón
+            btn.disabled = true;
+            btn.textContent = '⏳ Guardando...';
+
+            try {
+                // Insertar en Supabase
+                const { error } = await supabaseClient
+                    .from('usuarios')
+                    .insert([
+                        { usuario: usuario, contraseña: pass, tipo_usuario: tipo }
+                    ]);
+
+                if (error) {
+                    if (error.message.includes('duplicate')) {
+                        throw new Error('⚠️ Este nombre de usuario ya existe. Elige otro.');
+                    }
+                    throw error;
+                }
+
+                // ✅ Éxito
+                msgExito.style.display = 'block';
+                
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+
+            } catch (err) {
+                msgError.textContent = err.message || '❌ Error al crear la cuenta';
+                msgError.style.display = 'block';
+            }
+
+            // Restaurar botón
+            btn.disabled = false;
+            btn.textContent = '✅ Crear mi cuenta';
+        }
+    </script>
+</body>
+</html>

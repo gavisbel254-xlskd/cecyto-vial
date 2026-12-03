@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eliminar Elementos 🗑️ | CECyTO VIAL</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            background: linear-gradient(rgba(30,0,60,0.85), rgba(0,0,0,0.9)), url('https://tse4.mm.bing.net/th/id/OIP.C0RfRwoRox6D2EUKx04vYAHaEu?r=0&pid=Api&h=220&P=0');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .contenedor { max-width: 700px; margin: 0 auto; }
+        .cabecera { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; }
+        h2 { color: #ff00ff; font-size: 28px; text-shadow: 0 0 10px #ff00ff; }
+        .volver { padding: 8px 20px; background: transparent; border: 2px solid #0ff; color: #0ff; text-decoration: none; font-weight: bold; border-radius: 8px; transition: all 0.3s ease; }
+        .volver:hover { background: #0ff; color: #000; box-shadow: 0 0 15px #0ff; }
+        .tarjeta { background: rgba(0,0,0,0.6); border: 2px solid #ff00ff; border-radius: 15px; padding: 30px; box-shadow: 0 0 15px rgba(255,0,255,0.15); }
+        .item { padding: 15px; border: 1px solid #444; border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; transition: all 0.2s; }
+        .item:hover { border-color: #f00; background: rgba(255,0,0,0.05); }
+        .item .info h3 { color: #fff; font-size: 16px; margin-bottom: 3px; }
+        .item .info p { color: #777; font-size: 13px; }
+        .btn-eliminar { padding: 8px 16px; background: transparent; border: 2px solid #f00; color: #f66; font-weight: bold; border-radius: 6px; cursor: pointer; transition: all 0.3s ease; }
+        .btn-eliminar:hover { background: #f00; color: #000; }
+        .cargando { color: #0ff; text-align: center; padding: 40px; }
+        .sin-datos { color: #666; text-align: center; padding: 40px; }
+        .mensaje { margin-top: 20px; padding: 12px; border-radius: 8px; text-align: center; display: none; }
+        .exito { background: rgba(0,255,0,0.1); border: 1px solid #0f0; color: #0f0; }
+        .confirmacion { background: rgba(255,0,0,0.1); border: 1px solid #f00; color: #f66; padding: 20px; border-radius: 8px; margin-top: 15px; display: none; }
+        .btn-confirmar { padding: 10px 20px; background: #f00; color: #fff; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; margin-right: 10px; }
+        .btn-cancelar { padding: 10px 20px; background: transparent; border: 2px solid #888; color: #aaa; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <div class="cabecera">
+            <h2>🗑️ Eliminar Elementos</h2>
+            <a href="admin.html" class="volver">⬅️ Volver</a>
+        </div>
+        <div class="tarjeta">
+            <h3 style="color:#0ff;margin-bottom:20px;">Selecciona qué deseas eliminar:</h3>
+            <div id="listaItems" class="cargando">Cargando contenido...</div>
+            
+            <div id="confirmacionBox" class="confirmacion">
+                <p id="textoConfirmar">¿Estás seguro de eliminar este elemento?</p>
+                <button class="btn-confirmar" onclick="confirmarEliminar()">🗑️ Sí, Eliminar</button>
+                <button class="btn-cancelar" onclick="cancelarEliminar()">❌ Cancelar</button>
+            </div>
+            
+            <div id="msgExito" class="mensaje exito">✅ Elemento eliminado correctamente</div>
+        </div>
+    </div>
+
+    <script>
+        let idAEliminar = null;
+
+        async function cargarLista() {
+            const { data, error } = await supabaseClient.from('contenido').select('*').order('id', { ascending: false });
+            const contenedor = document.getElementById('listaItems');
+            
+            if (error) {
+                contenedor.innerHTML = '<p style="color:red;text-align:center;">Error al cargar</p>';
+                return;
+            }
+            
+            if (data.length === 0) {
+                contenedor.innerHTML = '<p class="sin-datos">📭 No hay contenido para eliminar</p>';
+                return;
+            }
+            
+            contenedor.innerHTML = data.map(item => `
+                <div class="item">
+                    <div class="info">
+                        <h3>${escapeHtml(item.titulo)}</h3>
+                        <p>${item.categoria} — ${new Date(item.creado_en).toLocaleDateString('es-MX')}</p>
+                    </div>
+                    <button class="btn-eliminar" onclick="pedirConfirmacion(${item.id}, '${escapeHtml(item.titulo)}')">🗑️ Eliminar</button>
+                </div>
+            `).join('');
+        }
+
+        function pedirConfirmacion(id, titulo) {
+            idAEliminar = id;
+            document.getElementById('textoConfirmar').textContent = `¿Eliminar "${titulo}"? Esta acción no se puede deshacer.`;
+            document.getElementById('confirmacionBox').style.display = 'block';
+            document.getElementById('msgExito').style.display = 'none';
+        }
+
+        function cancelarEliminar() {
+            idAEliminar = null;
+            document.getElementById('confirmacionBox').style.display = 'none';
+        }
+
+        async function confirmarEliminar() {
+            if (!idAEliminar) return;
+            
+            const { error } = await supabaseClient.from('contenido').delete().eq('id', idAEliminar);
+            
+            if (error) {
+                alert('❌ Error al eliminar: ' + error.message);
+            } else {
+                document.getElementById('confirmacionBox').style.display = 'none';
+                document.getElementById('msgExito').style.display = 'block';
+                cargarLista();
+                setTimeout(() => document.getElementById('msgExito').style.display = 'none', 5000);
+            }
+        }
+
+        function escapeHtml(t) {
+            const div = document.createElement('div'); div.textContent = t; return div.innerHTML;
+        }
+
+        cargarLista();
+    </script>
+</body>
+</html>

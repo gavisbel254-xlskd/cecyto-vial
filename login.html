@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión 🔐 | CECYTO VIAL</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            background: linear-gradient(rgba(0,30,60,0.8), rgba(0,0,0,0.9)), url('https://tse4.mm.bing.net/th/id/OIP.C0RfRwoRox6D2EUKx04vYAHaEu?r=0&pid=Api&h=220&P=0');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 30px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .contenedor { max-width: 450px; width: 100%; }
+        .tarjeta {
+            background: rgba(0,0,0,0.6);
+            border: 2px solid #ff00ff;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 0 15px #ff00ff, inset 0 0 20px rgba(255,0,255,0.1);
+            text-align: center;
+        }
+        .emoji { font-size: 60px; margin-bottom: 10px; }
+        h1 {
+            color: #ff00ff;
+            font-size: 32px;
+            margin-bottom: 5px;
+            text-shadow: 0 0 10px #ff00ff;
+        }
+        .subtitulo { color: #0ff; font-size: 16px; margin-bottom: 30px; }
+        label { color: #0ff; font-size: 17px; display: block; text-align: left; margin-bottom: 8px; }
+        input {
+            width: 100%;
+            padding: 14px;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid #0ff;
+            color: #fff;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            outline: none;
+        }
+        input:focus {
+            border-color: #ff00ff;
+            box-shadow: 0 0 10px #ff00ff;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            border: 2px solid #0f0;
+            color: #0f0;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 8px #0f0;
+        }
+        button:hover {
+            background: #0f0; color: #000;
+            box-shadow: 0 0 20px #0f0;
+        }
+        button:disabled { opacity: 0.5; cursor: not-allowed; }
+        .mensaje {
+            margin-top: 20px;
+            display: none;
+            padding: 12px;
+            border-radius: 8px;
+        }
+        .error { color: #f66; background: rgba(255,0,0,0.1); border: 1px solid #f00; }
+        .exito { color: #0f0; background: rgba(0,255,0,0.1); border: 1px solid #0f0; }
+        .divisor {
+            color: #555;
+            margin: 30px 0 20px;
+            position: relative;
+        }
+        .divisor span { background: rgba(0,0,0,0); padding: 0 10px; }
+        .enlace-registro {
+            color: #ff00ff;
+            font-size: 16px;
+            text-decoration: none;
+            display: inline-block;
+            padding: 10px 20px;
+            border: 1px solid #ff00ff;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .enlace-registro:hover {
+            background: #ff00ff;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <div class="tarjeta">
+            <span class="emoji">🚦</span>
+            <h1>¡Bienvenido a CECYTO VIAL!</h1>
+            <p class="subtitulo">Sistema de Seguridad Vial de Villa Victoria</p>
+            
+            <label for="usuario">Tu Usuario:</label>
+            <input type="text" id="usuario" placeholder="Escribe tu usuario...">
+
+            <label for="contrasena">Tu Contraseña:</label>
+            <input type="password" id="contrasena" placeholder="Escribe tu contraseña...">
+
+            <button id="btnIngresar" onclick="iniciarSesion()">🔑 Ingresar</button>
+            
+            <div id="mensajeError" class="mensaje error">
+                ⚠️ Usuario o contraseña incorrectos
+            </div>
+            <div id="mensajeExito" class="mensaje exito">
+                ✅ ¡Bienvenido! Ingresando...
+            </div>
+
+            <div class="divisor"><span>— ¿No tienes cuenta? —</span></div>
+            
+            <a href="registro.html" class="enlace-registro">✍️ Crear una cuenta nueva</a>
+        </div>
+    </div>
+
+    <script>
+        async function iniciarSesion() {
+    const usuario = document.getElementById('usuario').value.trim();
+    const contrasena = document.getElementById('contrasena').value;
+    const btn = document.getElementById('btnIngresar');
+    const msgError = document.getElementById('mensajeError');
+    const msgExito = document.getElementById('mensajeExito');
+
+    msgError.style.display = 'none';
+    msgExito.style.display = 'none';
+
+    if (!usuario || !contrasena) {
+        msgError.textContent = '⚠️ Completa todos los campos';
+        msgError.style.display = 'block';
+        return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = '⏳ Verificando...';
+
+    try {
+        console.log('Buscando:', usuario);
+
+        // Traer todos los usuarios y buscar manualmente
+        const { data, error } = await supabaseClient
+            .from('usuarios')
+            .select('*');
+
+        console.log('Todos los usuarios:', data);
+
+        if (error) throw error;
+        if (!data || data.length === 0) throw new Error('No hay usuarios registrados');
+
+        // Buscar ignorando mayúsculas/minúsculas
+        const usuarioEncontrado = data.find(u => 
+            u.usuario.trim().toLowerCase() === usuario.trim().toLowerCase()
+        );
+
+        if (!usuarioEncontrado) throw new Error('Usuario no encontrado');
+        if (usuarioEncontrado.contraseña !== contrasena) throw new Error('Contraseña incorrecta');
+
+        // ✅ ¡Entró!
+        msgExito.style.display = 'block';
+        localStorage.setItem('usuario_id', usuarioEncontrado.id);
+        localStorage.setItem('usuario', usuarioEncontrado.usuario);
+        localStorage.setItem('tipo', usuarioEncontrado.tipo_usuario);
+
+        setTimeout(() => {
+            if (usuarioEncontrado.tipo_usuario === 'admin') {
+                window.location.href = 'admin.html';
+            } else {
+                window.location.href = 'panel.html';
+            }
+        }, 1200);
+
+    } catch (err) {
+        console.log('Error:', err);
+        msgError.textContent = '⚠️ ' + err.message;
+        msgError.style.display = 'block';
+    }
+
+    btn.disabled = false;
+    btn.textContent = '🔑 Ingresar';
+}
+    </script>
+</body>
+</html>

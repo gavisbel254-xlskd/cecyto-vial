@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ver Sugerencias 💬 | CECyTO VIAL</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            background: linear-gradient(rgba(20,0,40,0.85), rgba(0,0,0,0.95)), url('https://tse4.mm.bing.net/th/id/OIP.sGYppau-mgo5AOc3ZqIT3QHaD4?r=0&pid=Api&h=220&P=0');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+        .contenedor { max-width: 750px; margin: 0 auto; }
+        .volver {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid #a0f;
+            color: #a0f;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 8px #a0f;
+            margin-bottom: 30px;
+        }
+        .volver:hover { background: #a0f; color: #000; box-shadow: 0 0 20px #a0f; }
+        h1 {
+            color: #a0f;
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px #a0f;
+        }
+        .mensaje {
+            background: rgba(0,0,0,0.6);
+            border: 2px solid #0ff;
+            border-radius: 12px;
+            padding: 20px 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 10px rgba(0,255,255,0.1);
+            animation: aparecer 0.5s ease-out;
+        }
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .mensaje .nombre {
+            color: #0ff;
+            font-weight: bold;
+            font-size: 17px;
+            margin-bottom: 5px;
+        }
+        .mensaje .fecha {
+            color: #555;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+        .mensaje .texto {
+            color: #fff;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        .sin-mensajes {
+            color: #666;
+            text-align: center;
+            padding: 50px 30px;
+            font-size: 18px;
+            background: rgba(0,0,0,0.5);
+            border: 2px dashed #444;
+            border-radius: 12px;
+        }
+        .cargando {
+            color: #0ff;
+            text-align: center;
+            font-size: 18px;
+            padding: 40px;
+        }
+        .error {
+            color: #f66;
+            text-align: center;
+            padding: 30px;
+            background: rgba(255,0,0,0.05);
+            border: 1px solid #f00;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <a href="admin.html" class="volver">⬅️ Volver al Panel de Administración</a>
+        <h1>💬 Sugerencias Recibidas</h1>
+        
+        <div id="listaMensajes" class="cargando">Cargando mensajes...</div>
+    </div>
+
+    <script>
+        async function cargarMensajes() {
+            const { data, error } = await supabaseClient
+                .from('sugerencias')
+                .select('*')
+                .order('fecha', { ascending: false });
+
+            const contenedor = document.getElementById('listaMensajes');
+            
+            if (error) {
+                contenedor.innerHTML = `
+                    <div class="error">
+                        ❌ Error al cargar los mensajes:<br>
+                        <small>${error.message}</small>
+                    </div>
+                `;
+                return;
+            }
+
+            if (data.length === 0) {
+                contenedor.innerHTML = `
+                    <div class="sin-mensajes">
+                        📭 Aún no hay sugerencias recibidas.<br>
+                        <small style="margin-top:10px;display:block;color:#555;">Cuando alguien envíe un mensaje, aparecerá aquí.</small>
+                    </div>
+                `;
+                return;
+            }
+
+            contenedor.innerHTML = data.map(msg => `
+                <div class="mensaje">
+                    <div class="nombre">${escapeHtml(msg.nombre)}</div>
+                    <div class="fecha">${new Date(msg.fecha).toLocaleString('es-MX')}</div>
+                    <div class="texto">${escapeHtml(msg.mensaje)}</div>
+                </div>
+            `).join('');
+        }
+
+        // Función para evitar caracteres especiales
+        function escapeHtml(texto) {
+            const div = document.createElement('div');
+            div.textContent = texto;
+            return div.innerHTML;
+        }
+
+        cargarMensajes();
+    </script>
+</body>
+</html>

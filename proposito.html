@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Propósito 🎯 | CECyTO VIAL</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(20,0,40,0.85)), url('https://edomex.quadratin.com.mx/www/wp-content/uploads/2019/04/CENTRO-VILLA-VICTORIA--1160x700.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+        .contenedor { max-width: 900px; margin: 0 auto; }
+        .volver {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid #ff0;
+            color: #ff0;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 8px #ff0;
+            margin-bottom: 30px;
+        }
+        .volver:hover { background: #ff0; color: #000; box-shadow: 0 0 20px #ff0; }
+        .tarjeta {
+            background: rgba(0,0,0,0.6);
+            border: 2px solid #ff0;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 0 15px #ff0, inset 0 0 30px rgba(255,255,0,0.1);
+            animation: entrada 0.8s ease-out;
+        }
+        @keyframes entrada {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .emoji { font-size: 70px; text-align: center; display: block; margin-bottom: 20px; animation: flotar 3s ease-in-out infinite; }
+        @keyframes flotar {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        h1 {
+            color: #ff0;
+            text-align: center;
+            font-size: 38px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px #ff0;
+        }
+        p {
+            color: #fff;
+            font-size: 20px;
+            line-height: 2.2;
+            text-align: center;
+        }
+        p strong { color: #ff0; text-shadow: 0 0 5px #ff0; }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <a href="usuario.html" class="volver">⬅️ Volver al Inicio</a>
+        <div class="tarjeta">
+            <span class="emoji">🎯</span>
+            <h1>Propósito de la Página</h1>
+            <p>✅ Dar a conocer el <strong>Reglamento Vial</strong> del Municipio de Villa Victoria.<br>
+            ✅ Promover una <strong>conducción responsable y segura</strong>.<br>
+            ✅ Orientar a conductores sobre <strong>faltas y sanciones</strong>.<br>
+            ✅ Crear conciencia sobre el respeto a las normas de tránsito.<br><br>
+            <strong>Por una Villa Victoria más segura para todos. 🚗🚶‍♂️</strong></p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Principal 🏠 | CECYTO VIAL</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            background: linear-gradient(rgba(0,30,60,0.8), rgba(0,0,0,0.9)), url('https://tse4.mm.bing.net/th/id/OIP.C0RfRwoRox6D2EUKx04vYAHaEu?r=0&pid=Api&h=220&P=0');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .contenedor { max-width: 800px; margin: 0 auto; text-align: center; }
+        .cabecera {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+        .cerrar {
+            padding: 10px 25px;
+            background: transparent;
+            border: 2px solid #f00;
+            color: #f00;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 8px #f00;
+        }
+        .cerrar:hover { background: #f00; color: #fff; box-shadow: 0 0 20px #f00; }
+        h1 {
+            color: #ff00ff;
+            font-size: 36px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #ff00ff;
+        }
+        .bienvenida {
+            color: #0ff;
+            font-size: 20px;
+            margin-bottom: 50px;
+        }
+        .cuadro-opciones {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .opcion {
+            background: rgba(0,0,0,0.6);
+            border-radius: 20px;
+            padding: 50px 30px;
+            text-decoration: none;
+            transition: all 0.35s ease;
+            display: block;
+        }
+        .opcion:hover { transform: translateY(-8px); }
+        .opcion.usuario {
+            border: 2px solid #0ff;
+            box-shadow: 0 0 15px rgba(0,255,255,0.3);
+        }
+        .opcion.usuario:hover {
+            box-shadow: 0 0 30px rgba(0,255,255,0.5);
+        }
+        .opcion.admin {
+            border: 2px solid #ff00ff;
+            box-shadow: 0 0 15px rgba(255,0,255,0.3);
+        }
+        .opcion.admin:hover {
+            box-shadow: 0 0 30px rgba(255,0,255,0.5);
+        }
+        .icono { font-size: 60px; margin-bottom: 20px; display: block; }
+        .opcion h2 { font-size: 24px; margin-bottom: 10px; }
+        .opcion.usuario h2 { color: #0ff; text-shadow: 0 0 5px #0ff; }
+        .opcion.admin h2 { color: #ff00ff; text-shadow: 0 0 5px #ff00ff; }
+        .opcion p { color: #aaa; font-size: 15px; }
+        .oculto { display: none !important; }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <div class="cabecera">
+            <div>
+                <h1>🏠 Panel Principal</h1>
+                <p class="bienvenida" id="mensajeBienvenida">¡Bienvenido!</p>
+            </div>
+            <a href="#" class="cerrar" onclick="cerrarSesion()">🚪 Cerrar Sesión</a>
+        </div>
+
+        <div class="cuadro-opciones">
+            <a href="usuario.html" class="opcion usuario" id="btnUsuario">
+                <span class="icono">👤</span>
+                <h2>Panel del Ciudadano</h2>
+                <p>Consulta información, reglas y evaluaciones</p>
+            </a>
+
+            <a href="admin.html" class="opcion admin" id="btnAdmin">
+                <span class="icono">🛡️</span>
+                <h2>Panel de Administración</h2>
+                <p>Gestión de contenido, usuarios y estadísticas</p>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Verificar si hay sesión activa
+        const tipoCuenta = localStorage.getItem('tipo');
+        const nombreUsuario = localStorage.getItem('usuario');
+
+        if (!nombreUsuario) {
+            window.location.href = 'login.html';
+        }
+
+        // Mostrar nombre del usuario
+        document.getElementById('mensajeBienvenida').textContent = `¡Bienvenido, ${nombreUsuario}!`;
+
+        // Si es solo usuario, ocultar el botón de Admin
+        if (tipoCuenta === 'usuario') {
+            document.getElementById('btnAdmin').classList.add('oculto');
+        }
+
+        function cerrarSesion() {
+            localStorage.removeItem('usuario');
+            localStorage.removeItem('tipo');
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

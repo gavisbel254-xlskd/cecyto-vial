@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Semáforos 🚦 | CECyTO VIAL</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)), url('https://tse4.mm.bing.net/th/id/OIP.VMPdVcNOxXrXRal9vzFwoQHaE7?r=0&pid=Api&h=220&P=0');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+        .contenedor { max-width: 1000px; margin: 0 auto; }
+        .volver {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid #ff0;
+            color: #ff0;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 8px #ff0;
+            margin-bottom: 30px;
+        }
+        .volver:hover { background: #ff0; color: #000; box-shadow: 0 0 20px #ff0; }
+        h1 {
+            color: #fff;
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 40px;
+            text-shadow: 0 0 10px #ff0, 0 0 20px #ff0;
+        }
+        .luces {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        .luz-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            transition: transform 0.3s ease;
+        }
+        .luz-btn:hover { transform: scale(1.05); }
+        .luz {
+            background: rgba(0,0,0,0.6);
+            border-radius: 20px;
+            padding: 30px;
+            width: 260px;
+            text-align: center;
+        }
+        .rojo { border: 3px solid #f00; box-shadow: 0 0 20px #f00, inset 0 0 20px rgba(255,0,0,0.2); }
+        .rojo .circulo {
+            width: 80px; height: 80px; background: #f00; border-radius: 50%; margin: 0 auto 20px;
+            box-shadow: 0 0 30px #f00; animation: parpadeoRojo 1.5s ease-in-out infinite;
+        }
+        @keyframes parpadeoRojo {
+            0%,100% { box-shadow: 0 0 20px #f00; }
+            50% { box-shadow: 0 0 40px #f00, 0 0 60px #f00; }
+        }
+        .amarillo { border: 3px solid #ff0; box-shadow: 0 0 20px #ff0, inset 0 0 20px rgba(255,255,0,0.2); }
+        .amarillo .circulo {
+            width: 80px; height: 80px; background: #ff0; border-radius: 50%; margin: 0 auto 20px;
+            box-shadow: 0 0 30px #ff0; animation: parpadeoAmarillo 1.5s ease-in-out infinite;
+        }
+        @keyframes parpadeoAmarillo {
+            0%,100% { box-shadow: 0 0 20px #ff0; }
+            50% { box-shadow: 0 0 40px #ff0, 0 0 60px #ff0; }
+        }
+        .verde { border: 3px solid #0f0; box-shadow: 0 0 20px #0f0, inset 0 0 20px rgba(0,255,0,0.2); }
+        .verde .circulo {
+            width: 80px; height: 80px; background: #0f0; border-radius: 50%; margin: 0 auto 20px;
+            box-shadow: 0 0 30px #0f0; animation: parpadeoVerde 1.5s ease-in-out infinite;
+        }
+        @keyframes parpadeoVerde {
+            0%,100% { box-shadow: 0 0 20px #0f0; }
+            50% { box-shadow: 0 0 40px #0f0, 0 0 60px #0f0; }
+        }
+        .luz h2 { font-size: 28px; margin-bottom: 10px; }
+        .rojo h2 { color: #f00; text-shadow: 0 0 5px #f00; }
+        .amarillo h2 { color: #ff0; text-shadow: 0 0 5px #ff0; }
+        .verde h2 { color: #0f0; text-shadow: 0 0 5px #0f0; }
+        .luz p { color: #fff; font-size: 17px; line-height: 1.6; }
+        img {
+            max-width: 100%;
+            border-radius: 15px;
+            display: block;
+            margin: 0 auto 40px;
+            box-shadow: 0 0 20px rgba(255,255,255,0.2);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        img:hover { transform: scale(1.02); }
+        .btn-historia {
+            display: block;
+            margin: 0 auto 50px;
+            padding: 15px 35px;
+            background: transparent;
+            border: 3px solid #0ff;
+            color: #0ff;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 0 10px #0ff;
+            transition: all 0.3s ease;
+        }
+        .btn-historia:hover {
+            background: #0ff;
+            color: #000;
+            box-shadow: 0 0 25px #0ff;
+        }
+        /* Ventana emergente */
+        .modal-fondo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+        .modal-fondo.activo { display: flex; }
+        .modal {
+            background: rgba(0,0,0,0.92);
+            border: 3px solid #ff0;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 550px;
+            width: 90%;
+            box-shadow: 0 0 30px #ff0;
+            animation: aparecer 0.3s ease;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        @keyframes aparecer {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .modal h3 {
+            color: #ff0;
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .modal p {
+            color: #fff;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+        .cerrar-modal {
+            padding: 10px 30px;
+            background: transparent;
+            border: 2px solid #ff0;
+            color: #ff0;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 20px auto 0;
+        }
+        .cerrar-modal:hover { background: #ff0; color: #000; }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <a href="usuario.html" class="volver">⬅️ Volver al Inicio</a>
+        <h1>🚦 Los Semáforos</h1>
+
+        <div class="luces">
+            <!-- Luz Roja -->
+            <button class="luz-btn" onclick="abrirModal('modalRojo')">
+                <div class="luz rojo">
+                    <div class="circulo"></div>
+                    <h2>🔴 ROJO</h2>
+                    <p>¡DETENERSE!<br>No cruces. Espera tu turno.</p>
+                </div>
+            </button>
+
+            <!-- Luz Amarilla -->
+            <button class="luz-btn" onclick="abrirModal('modalAmarillo')">
+                <div class="luz amarillo">
+                    <div class="circulo"></div>
+                    <h2>🟡 AMARILLO</h2>
+                    <p>¡PRECAUCIÓN!<br>Reduce la velocidad, prepárate.</p>
+                </div>
+            </button>
+
+            <!-- Luz Verde -->
+            <button class="luz-btn" onclick="abrirModal('modalVerde')">
+                <div class="luz verde">
+                    <div class="circulo"></div>
+                    <h2>🟢 VERDE</h2>
+                    <p>¡AVANZA!<br>Cruza con cuidado y atención.</p>
+                </div>
+            </button>
+        </div>
+
+        <!-- Imagen del semáforo con descripción -->
+        <img src="https://tse2.mm.bing.net/th/id/OIP.3utewHDApq--TI6UwbgaHgHaFR?r=0&pid=Api&h=220&P=0" 
+             alt="Semáforo en Villa Victoria" 
+             onclick="abrirModal('modalImagen')">
+
+        <!-- Botón de Historia -->
+        <button class="btn-historia" onclick="abrirModal('modalHistoria')">📜 Historia del Semáforo</button>
+    </div>
+
+    <!-- Modal Luz Roja -->
+    <div id="modalRojo" class="modal-fondo" onclick="cerrarModal(event, 'modalRojo')">
+        <div class="modal" onclick="event.stopPropagation()">
+            <h3>🔴 ¿Por qué es ROJO?</h3>
+            <p>El color rojo se eligió porque culturalmente representa peligro, prohibición y alto. También tiene una longitud de onda larga, lo que lo hace visible desde mayor distancia, incluso con niebla o lluvia. Es el color que primero percibimos cuando nos acercamos a una intersección.</p>
+            <p><strong>Significado:</strong> Detención total. Los vehículos deben pararse antes de la línea de detención y permanecer detenidos mientras la luz esté en rojo.</p>
+            <button class="cerrar-modal" onclick="cerrarModal(null, 'modalRojo')">✓ Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Modal Luz Amarilla -->
+    <div id="modalAmarillo" class="modal-fondo" onclick="cerrarModal(event, 'modalAmarillo')">
+        <div class="modal" onclick="event.stopPropagation()">
+            <h3>🟡 ¿Por qué es AMARILLO?</h3>
+            <p>El amarillo o naranja fue elegido como luz de precaución porque ofrece buen contraste y es visible sin ser tan estricto como el rojo. Indica que la señal está a punto de cambiar.</p>
+            <p><strong>Significado:</strong> Precaución. Advierte que la señal está por cambiar. Si ya cruzaste, avanza; si no, detente de forma segura. No aceleres para "alcanzar" el cruce.</p>
+            <button class="cerrar-modal" onclick="cerrarModal(null, 'modalAmarillo')">✓ Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Modal Luz Verde -->
+    <div id="modalVerde" class="modal-fondo" onclick="cerrarModal(event, 'modalVerde')">
+        <div class="modal" onclick="event.stopPropagation()">
+            <h3>🟢 ¿Por qué es VERDE?</h3>
+            <p>El verde simboliza seguridad, paso libre y permiso para avanzar. Su longitud de onda es media, fácil de distinguir. Es el color que indica que el camino está despejado para esa dirección.</p>
+            <p><strong>Significado:</strong> Avance seguro. Puedes avanzar, pero siempre con precaución, cediendo el paso a peatones y vehículos que aún estén en la intersección.</p>
+            <button class="cerrar-modal" onclick="cerrarModal(null, 'modalVerde')">✓ Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Modal Imagen -->
+    <div id="modalImagen" class="modal-fondo" onclick="cerrarModal(event, 'modalImagen')">
+        <div class="modal" onclick="event.stopPropagation()">
+            <h3>🚦 Semáforo en Villa Victoria</h3>
+            <p>Este tipo de semáforo regula el tránsito vehicular y peatonal en las calles de Villa Victoria. Consta de tres luces principales: roja, amarilla y verde. Cada una tiene un significado claro que debemos respetar para mantener el orden y la seguridad en nuestras vías.</p>
+            <p>Respetar el semáforo no es solo cumplir una norma, es cuidar de nuestra vida y la de los demás.</p>
+            <button class="cerrar-modal" onclick="cerrarModal(null, 'modalImagen')">✓ Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Modal Historia -->
+    <div id="modalHistoria" class="modal-fondo" onclick="cerrarModal(event, 'modalHistoria')">
+        <div class="modal" onclick="event.stopPropagation()">
+            <h3>📜 Historia del Semáforo</h3>
+            <p><strong>1868 — Primer semáforo mecánico</strong><br>
+            Fue instalado en Londres, cerca del Parlamento. Operaba con brazos móviles y luces de gas (rojo y verde). Sin embargo, explotó poco después y quedó fuera de uso.</p>
+            
+            <p><strong>1912 — Nace el semáforo eléctrico</strong><br>
+            Lester Wire, un policía de Utah (EE. UU.), inventó el primer semáforo eléctrico con luces roja y verde. No tenía luz amarilla aún.</p>
+            
+            <p><strong>1920 — El sistema moderno</strong><br>
+            William Potts creó el primer semáforo con las tres luces: roja, amarilla y verde, conectado a un sistema eléctrico. Así nació el diseño que usamos hoy.</p>
+            
+            <p><strong>1950 en adelante — Semáforos inteligentes</strong><br>
+            Con el tiempo se agregaron temporizadores, sensores de vehículos, luces para peatones y tecnología LED para mayor ahorro y visibilidad.</p>
+            
+            <p><strong>En México y Villa Victoria</strong><br>
+            La llegada de semáforos eléctricos ayudó a organizar el crecimiento de nuestras calles. Hoy son esenciales para que todos lleguemos a salvo a casa.</p>
+            
+            <button class="cerrar-modal" onclick="cerrarModal(null, 'modalHistoria')">✓ Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        function abrirModal(id) {
+            document.getElementById(id).classList.add('activo');
+            document.body.style.overflow = 'hidden';
+        }
+        function cerrarModal(event, id) {
+            if (!event || event.target.id === id) {
+                document.getElementById(id).classList.remove('activo');
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+</body>
+</html>

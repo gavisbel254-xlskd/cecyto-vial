@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Señalamiento Vial 🛑 | CECyTO VIAL</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(30,0,0,0.8)), url('https://tse2.mm.bing.net/th/id/OIP.zFBGqLJtw08tkKI6EqwerQHaDc?r=0&pid=Api&h=220&P=0');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+        .contenedor { max-width: 1000px; margin: 0 auto; }
+        .volver {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid #f00;
+            color: #f00;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 8px #f00;
+            margin-bottom: 30px;
+        }
+        .volver:hover { background: #f00; color: #fff; box-shadow: 0 0 20px #f00; }
+        h1 {
+            color: #fff;
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: 40px;
+            text-shadow: 0 0 10px #f00, 0 0 20px #f00;
+        }
+        .categoria {
+            background: rgba(0,0,0,0.5);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+        .categoria:hover { transform: translateX(10px); }
+        .rojo { border-left: 4px solid #f00; box-shadow: -5px 0 15px rgba(255,0,0,0.4); }
+        .amarillo { border-left: 4px solid #ff0; box-shadow: -5px 0 15px rgba(255,255,0,0.4); }
+        .azul { border-left: 4px solid #0ff; box-shadow: -5px 0 15px rgba(0,255,255,0.4); }
+        h3 { font-size: 24px; margin-bottom: 10px; }
+        .rojo h3 { color: #f00; text-shadow: 0 0 5px #f00; }
+        .amarillo h3 { color: #ff0; text-shadow: 0 0 5px #ff0; }
+        .azul h3 { color: #0ff; text-shadow: 0 0 5px #0ff; }
+        p { color: #ddd; font-size: 18px; }
+        img { width: 100%; border-radius: 10px; margin-top: 15px; transition: transform 0.3s ease; }
+        img:hover { transform: scale(1.02); }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <a href="usuario.html" class="volver">⬅️ Volver al Inicio</a>
+        <h1>🛑 Señalamiento Vial</h1>
+
+        <div class="categoria rojo">
+            <h3>🔴 Señales Rojas — Restrictivas</h3>
+            <p>Prohíben o limitan acciones. Indican lo que NO debes hacer.</p>
+            <img src="https://tse2.mm.bing.net/th/id/OIP.35ovoqP0f_GuxX8SMqXmtQAAAA?r=0&pid=Api&h=220&P=0" alt="Señal restrictiva">
+        </div>
+
+        <div class="categoria amarillo">
+            <h3>🟡 Señales Amarillas — Preventivas</h3>
+            <p>Advierten peligros o situaciones especiales. ¡Ten cuidado!</p>
+            <img src="https://tse2.mm.bing.net/th/id/OIP.mU_BPYVBY95mGZDtHNOUuAHaCn?r=0&pid=Api&h=220&P=0" alt="Señal preventiva">
+        </div>
+
+        <div class="categoria azul">
+            <h3>🔵 Señales Azules — Informativas</h3>
+            <p>Dan información útil: direcciones, servicios, distancias.</p>
+            <img src="https://tse4.mm.bing.net/th/id/OIP.3DzujlvagA-MnuLMKnSHHgHaFj?r=0&pid=Api&h=220&P=0" alt="Señal informativa">
+        </div>
+    </div>
+</body>
+</html>
