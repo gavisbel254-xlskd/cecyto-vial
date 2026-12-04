@@ -6,14 +6,14 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
         body {
-            background: linear-gradient(rgba(40,0,0,0.8), rgba(0,0,0,0.9)), url('https://tse2.mm.bing.net/th/id/OIP.abUlwxzjG9v4YdoouvSiegHaE8?r=0&pid=Api&h=220&P=0');
+            background: linear-gradient(rgba(40,0,0,0.75), rgba(0,0,0,0.85)), url('https://tse2.mm.bing.net/th/id/OIP.abUlwxzjG9v4YdoouvSiegHaE8?r=0&pid=Api&h=220&P=0');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
             min-height: 100vh;
             padding: 30px 20px;
         }
-        .contenedor { max-width: 950px; margin: 0 auto; }
+        .contenedor { max-width: 1100px; margin: 0 auto; }
         .volver {
             display: inline-block;
             padding: 12px 30px;
@@ -35,6 +35,27 @@
             margin-bottom: 40px;
             text-shadow: 0 0 10px #ff6600, 0 0 20px #ff6600;
         }
+        .contenido-flex {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+        .informacion {
+            flex: 1;
+            min-width: 350px;
+        }
+        .imagen-lado {
+            flex: 0 0 300px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+        .imagen-lado img {
+            width: 100%;
+            border-radius: 12px;
+            border: 3px solid #ff6600;
+            box-shadow: 0 0 15px rgba(255,102,0,0.4);
+        }
         .categoria {
             background: rgba(0,0,0,0.6);
             border-radius: 15px;
@@ -43,24 +64,71 @@
             transition: all 0.3s ease;
         }
         .categoria:hover { transform: translateX(8px); }
-        .leves { border-left: 4px solid #0ff; box-shadow: -5px 0 15px rgba(0,255,255,0.3); }
-        .graves { border-left: 4px solid #ff0; box-shadow: -5px 0 15px rgba(255,255,0,0.3); }
-        .supergraves { border-left: 4px solid #f00; box-shadow: -5px 0 15px rgba(255,0,0,0.4); }
-        h2 { font-size: 24px; margin-bottom: 15px; }
+        .leves { border-left: 4px solid #0ff; box-shadow: -5px 0 15px rgba(0,255,255,0.2); }
+        .graves { border-left: 4px solid #ff0; box-shadow: -5px 0 15px rgba(255,255,0,0.2); }
+        .supergraves { border-left: 4px solid #f00; box-shadow: -5px 0 15px rgba(255,0,0,0.3); }
+        h2 { font-size: 22px; margin-bottom: 15px; }
         .leves h2 { color: #0ff; text-shadow: 0 0 5px #0ff; }
         .graves h2 { color: #ff0; text-shadow: 0 0 5px #ff0; }
         .supergraves h2 { color: #f00; text-shadow: 0 0 5px #f00; }
         ul { list-style: none; padding: 0; }
         li {
             color: #fff;
-            font-size: 17px;
+            font-size: 16px;
             padding: 10px 0;
             border-bottom: 1px solid rgba(255,255,255,0.1);
         }
-        li strong { font-size: 18px; }
+        li strong { font-size: 17px; }
         .leves li strong { color: #0ff; }
         .graves li strong { color: #ff0; }
         .supergraves li strong { color: #f00; }
+        .enlaces-oficiales {
+            background: rgba(0,0,0,0.5);
+            border: 2px solid #ff6600;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        .enlaces-oficiales h3 { color: #ff6600; margin-bottom: 15px; }
+        .enlaces-oficiales a {
+            display: inline-block;
+            color: #0ff;
+            text-decoration: none;
+            margin: 8px 15px;
+            padding: 8px 16px;
+            border: 1px solid #0ff;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+        .enlaces-oficiales a:hover {
+            background: #0ff;
+            color: #000;
+        }
+        .tabla-infracciones {
+            background: rgba(0,0,0,0.6);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            overflow-x: auto;
+        }
+        .tabla-infracciones h3 { color: #ff6600; margin-bottom: 20px; text-align: center; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        th {
+            background: rgba(255,102,0,0.2);
+            color: #ff6600;
+            font-weight: bold;
+        }
+        td { color: #fff; }
+        .monto { color: #0f0; font-weight: bold; }
+        .gravedad-leve { color: #0ff; }
+        .gravedad-grave { color: #ff0; }
+        .gravedad-supergrave { color: #f66; }
         .dato {
             background: rgba(0,0,0,0.5);
             border: 2px solid #fff;
@@ -69,8 +137,13 @@
             text-align: center;
             margin-top: 30px;
         }
-        .dato p { color: #fff; font-size: 20px; }
-        .dato span { color: #ff0; font-size: 26px; font-weight: bold; text-shadow: 0 0 10px #ff0; }
+        .dato p { color: #fff; font-size: 18px; }
+        .dato span { color: #ff0; font-size: 24px; font-weight: bold; text-shadow: 0 0 10px #ff0; }
+        
+        @media (max-width: 768px) {
+            .contenido-flex { flex-direction: column; }
+            .imagen-lado { width: 100%; }
+        }
     </style>
 </head>
 <body>
@@ -78,29 +151,104 @@
         <a href="usuario.html" class="volver">⬅️ Volver al Inicio</a>
         <h1>💰 Multas y Sanciones</h1>
 
-        <div class="categoria leves">
-            <h2>🔵 Faltas Leves</h2>
-            <ul>
-                <li>No respetar el semáforo en rojo — <strong>$720</strong></li>
-                <li>Conducir con licencia vencida — <strong>$600</strong></li>
-                <li>Conducir sin licencia — <strong>$1,200</strong></li>
-            </ul>
+        <!-- Enlaces oficiales del Estado de México -->
+        <div class="enlaces-oficiales">
+            <h3>🌐 Portales Oficiales del Estado de México</h3>
+            <a href="https://sseguridad.edomex.gob.mx/infracciones-transito" target="_blank" rel="noopener">💳 Pagar Multas en Línea</a>
+            <a href="https://legislacion.edomex.gob.mx/sites/legislacion.edomex.gob.mx/files/files/pdf/rgl/vig/rglvig079.pdf" target="_blank" rel="noopener">📖 Reglamento de Tránsito</a>
         </div>
 
-        <div class="categoria graves">
-            <h2>🟡 Faltas Graves</h2>
-            <ul>
-                <li>Estacionarse en lugar prohibido — multa desde <strong>$800</strong></li>
-                <li>Exceso de velocidad — multa desde <strong>$1,000</strong></li>
-            </ul>
+        <div class="contenido-flex">
+            <div class="informacion">
+                <div class="categoria leves">
+                    <h2>🔵 Faltas Leves</h2>
+                    <ul>
+                        <li>No respetar el semáforo en rojo — <strong>$720</strong></li>
+                        <li>Conducir con licencia vencida — <strong>$600</strong></li>
+                        <li>Conducir sin licencia — <strong>$1,200</strong></li>
+                    </ul>
+                </div>
+
+                <div class="categoria graves">
+                    <h2>🟡 Faltas Graves</h2>
+                    <ul>
+                        <li>Estacionarse en lugar prohibido — multa desde <strong>$800</strong></li>
+                        <li>Exceso de velocidad — multa desde <strong>$1,000</strong></li>
+                    </ul>
+                </div>
+
+                <div class="categoria supergraves">
+                    <h2>🔴 Faltas Super Graves</h2>
+                    <ul>
+                        <li>Circular en sentido contrario — multa de <strong>$2,000</strong></li>
+                        <li>Circular en estado de ebriedad — multa de <strong>$2,500 a $3,000</strong> + <strong>20 horas</strong> de trabajo comunitario</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 🖼️ Espacio para tu imagen flotando a la derecha -->
+            <div class="imagen-lado">
+                <img src="cecyto1.jpeg" alt="Leopardo CECyTEM" onerror="this.src='https://tse4.mm.bing.net/th/id/OIP.C0RfRwoRox6D2EUKx04vYAHaEu?r=0&pid=Api&h=220&P=0'; this.alt='Imagen de señal vial';">
+            </div>
         </div>
 
-        <div class="categoria supergraves">
-            <h2>🔴 Faltas Super Graves</h2>
-            <ul>
-                <li>Circular en sentido contrario — multa de <strong>$2,000</strong></li>
-                <li>Circular en estado de ebriedad — multa de <strong>$2,500 a $3,000</strong> + <strong>20 horas</strong> de trabajo comunitario</li>
-            </ul>
+        <!-- 📋 Tabla de Infracciones Más Comunes -->
+        <div class="tabla-infracciones">
+            <h3>📋 Infracciones Más Comunes y Montos Estimados</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Infracción</th>
+                        <th>Vehículo</th>
+                        <th>Gravedad</th>
+                        <th>Monto Estimado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Uso de celular al conducir</td>
+                        <td>Auto / Moto</td>
+                        <td class="gravedad-grave">Grave</td>
+                        <td class="monto">$2,170 MXN</td>
+                    </tr>
+                    <tr>
+                        <td>No usar cinturón de seguridad</td>
+                        <td>Auto / Moto</td>
+                        <td class="gravedad-leve">Leve</td>
+                        <td class="monto">$1,828 MXN</td>
+                    </tr>
+                    <tr>
+                        <td>Pasarse la luz roja del semáforo</td>
+                        <td>Auto / Moto</td>
+                        <td class="gravedad-supergrave">Super Grave</td>
+                        <td class="monto">$1,000 MXN</td>
+                    </tr>
+                    <tr>
+                        <td>Exceso de velocidad en zonas con límite</td>
+                        <td>Auto / Moto</td>
+                        <td class="gravedad-grave">Grave</td>
+                        <td class="monto">$2,714 MXN</td>
+                    </tr>
+                    <tr>
+                        <td>Estacionarse en lugar para personas con discapacidad</td>
+                        <td>Auto</td>
+                        <td class="gravedad-supergrave">Super Grave</td>
+                        <td class="monto">$3,800 MXN</td>
+                    </tr>
+                    <tr>
+                        <td>No traer placas o tarjeta de circulación</td>
+                        <td>Auto / Moto</td>
+                        <td class="gravedad-grave">Grave</td>
+                        <td class="monto">$1,302 MXN</td>
+                    </tr>
+                    <tr>
+                        <td>Exceso de pasajeros en motocicleta</td>
+                        <td>Moto</td>
+                        <td class="gravedad-leve">Leve</td>
+                        <td class="monto">$1,085 MXN</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
 
         <div class="dato">

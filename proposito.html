@@ -13,7 +13,7 @@
             min-height: 100vh;
             padding: 30px 20px;
         }
-        .contenedor { max-width: 900px; margin: 0 auto; }
+        .contenedor { max-width: 1100px; margin: 0 auto; }
         .volver {
             display: inline-block;
             padding: 12px 30px;
@@ -28,11 +28,21 @@
             margin-bottom: 30px;
         }
         .volver:hover { background: #ff0; color: #000; box-shadow: 0 0 20px #ff0; }
+        .contenido-flex {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .informacion {
+            flex: 1;
+            min-width: 350px;
+        }
         .tarjeta {
             background: rgba(0,0,0,0.6);
             border: 2px solid #ff0;
             border-radius: 20px;
-            padding: 50px;
+            padding: 40px 30px;
             box-shadow: 0 0 15px #ff0, inset 0 0 30px rgba(255,255,0,0.1);
             animation: entrada 0.8s ease-out;
         }
@@ -40,7 +50,7 @@
             from { opacity: 0; transform: scale(0.9); }
             to { opacity: 1; transform: scale(1); }
         }
-        .emoji { font-size: 70px; text-align: center; display: block; margin-bottom: 20px; animation: flotar 3s ease-in-out infinite; }
+        .emoji { font-size: 60px; text-align: center; display: block; margin-bottom: 15px; animation: flotar 3s ease-in-out infinite; }
         @keyframes flotar {
             0%,100% { transform: translateY(0); }
             50% { transform: translateY(-15px); }
@@ -48,30 +58,57 @@
         h1 {
             color: #ff0;
             text-align: center;
-            font-size: 38px;
-            margin-bottom: 30px;
+            font-size: 32px;
+            margin-bottom: 25px;
             text-shadow: 0 0 10px #ff0;
         }
         p {
             color: #fff;
-            font-size: 20px;
-            line-height: 2.2;
+            font-size: 18px;
+            line-height: 2;
             text-align: center;
         }
         p strong { color: #ff0; text-shadow: 0 0 5px #ff0; }
+        .imagen-lado {
+            flex: 0 0 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .imagen-lado img {
+            width: 100%;
+            border-radius: 12px;
+            border: 3px solid #ff0;
+            box-shadow: 0 0 15px rgba(255,255,0,0.3);
+        }
+
+        @media (max-width: 768px) {
+            .contenido-flex { flex-direction: column; }
+            .imagen-lado { width: 100%; }
+        }
     </style>
 </head>
 <body>
     <div class="contenedor">
         <a href="usuario.html" class="volver">⬅️ Volver al Inicio</a>
-        <div class="tarjeta">
-            <span class="emoji">🎯</span>
-            <h1>Propósito de la Página</h1>
-            <p>✅ Dar a conocer el <strong>Reglamento Vial</strong> del Municipio de Villa Victoria.<br>
-            ✅ Promover una <strong>conducción responsable y segura</strong>.<br>
-            ✅ Orientar a conductores sobre <strong>faltas y sanciones</strong>.<br>
-            ✅ Crear conciencia sobre el respeto a las normas de tránsito.<br><br>
-            <strong>Por una Villa Victoria más segura para todos. 🚗🚶‍♂️</strong></p>
+
+        <div class="contenido-flex">
+            <div class="informacion">
+                <div class="tarjeta">
+                    <span class="emoji">🎯</span>
+                    <h1>Propósito de la Página</h1>
+                    <p>✅ Dar a conocer el <strong>Reglamento Vial</strong> del Municipio de Villa Victoria.<br>
+                    ✅ Promover una <strong>conducción responsable y segura</strong>.<br>
+                    ✅ Orientar a conductores sobre <strong>faltas y sanciones</strong>.<br>
+                    ✅ Crear conciencia sobre el respeto a las normas de tránsito.<br><br>
+                    <strong>Por una Villa Victoria más segura para todos. 🚗🚶‍♂️</strong></p>
+                </div>
+            </div>
+
+            <!-- 🖼️ Espacio para tu imagen del leopardo -->
+            <div class="imagen-lado">
+                <img src="cecyto2.jpeg" alt="Leopardo CECyTEM" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Golde33443.jpg/320px-Golde33443.jpg'; this.alt='Imagen ilustrativa';">
+            </div>
         </div>
     </div>
 </body>

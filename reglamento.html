@@ -6,14 +6,14 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
         body {
-            background: linear-gradient(rgba(0,30,0,0.8), rgba(0,0,0,0.9)), url('https://edomex.quadratin.com.mx/www/wp-content/uploads/2020/04/D30E209F-D277-47D0-B6DF-31CC0DFDE607-1160x700.jpeg');
+            background: linear-gradient(rgba(0,30,0,0.75), rgba(0,0,0,0.9)), url('https://edomex.quadratin.com.mx/www/wp-content/uploads/2020/04/D30E209F-D277-47D0-B6DF-31CC0DFDE607-1160x700.jpeg');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
             min-height: 100vh;
             padding: 30px 20px;
         }
-        .contenedor { max-width: 900px; margin: 0 auto; }
+        .contenedor { max-width: 1100px; margin: 0 auto; }
         .volver {
             display: inline-block;
             padding: 12px 30px;
@@ -28,14 +28,23 @@
             margin-bottom: 30px;
         }
         .volver:hover { background: #0f0; color: #000; box-shadow: 0 0 20px #0f0; }
+        .contenido-flex {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            align-items: flex-start;
+        }
+        .informacion {
+            flex: 1;
+            min-width: 350px;
+        }
         .tarjeta {
             background: rgba(0,0,0,0.6);
             border: 2px solid #0f0;
             border-radius: 20px;
-            padding: 40px;
+            padding: 35px 25px;
             box-shadow: 0 0 15px #0f0, inset 0 0 20px rgba(0,255,0,0.1);
             animation: aparecer 0.8s ease-out;
-            text-align: center;
         }
         @keyframes aparecer {
             from { opacity: 0; transform: translateY(20px); }
@@ -43,30 +52,41 @@
         }
         h1 {
             color: #0f0;
-            font-size: 38px;
-            margin-bottom: 30px;
+            font-size: 32px;
+            margin-bottom: 25px;
             text-shadow: 0 0 10px #0f0;
+            text-align: center;
         }
-        p { color: #fff; font-size: 20px; margin-bottom: 25px; line-height: 1.8; }
-        ul { list-style: none; padding: 0; text-align: left; margin-bottom: 35px; }
+        p { color: #fff; font-size: 18px; margin-bottom: 20px; line-height: 1.7; text-align: center; }
+        ul { list-style: none; padding: 0; margin-bottom: 30px; }
         li {
             color: #fff;
-            font-size: 18px;
-            padding: 12px 0;
+            font-size: 17px;
+            padding: 10px 0;
             border-bottom: 1px solid rgba(0,255,0,0.2);
             transition: padding-left 0.3s ease;
         }
         li:hover { padding-left: 15px; color: #0f0; }
         li::before { content: '✓ '; color: #0f0; font-weight: bold; text-shadow: 0 0 5px #0f0; }
-        img { width: 100%; border-radius: 12px; margin: 25px 0; box-shadow: 0 0 10px rgba(0,255,0,0.3); }
+        .imagen-centrada {
+            text-align: center;
+            margin: 25px 0;
+        }
+        .imagen-centrada img {
+            max-width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,255,0,0.3);
+        }
         
         /* Botón del reglamento */
         .btn-reglamento {
-            display: inline-block;
-            padding: 16px 35px;
+            display: block;
+            width: fit-content;
+            margin: 0 auto;
+            padding: 14px 30px;
             background: linear-gradient(135deg, #0f0, #0c0);
             color: #000;
-            font-size: 18px;
+            font-size: 17px;
             font-weight: bold;
             text-decoration: none;
             border-radius: 12px;
@@ -79,32 +99,63 @@
         }
         .btn-reglamento span {
             display: block;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: normal;
-            margin-top: 5px;
+            margin-top: 4px;
             opacity: 0.8;
+        }
+        
+        .imagen-lado {
+            flex: 0 0 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .imagen-lado img {
+            width: 100%;
+            border-radius: 12px;
+            border: 3px solid #0f0;
+            box-shadow: 0 0 15px rgba(0,255,0,0.3);
+        }
+
+        @media (max-width: 768px) {
+            .contenido-flex { flex-direction: column; }
+            .imagen-lado { width: 100%; }
         }
     </style>
 </head>
 <body>
     <div class="contenedor">
         <a href="usuario.html" class="volver">⬅️ Volver al Inicio</a>
-        <div class="tarjeta">
-            <h1>📖 Reglamento Vial</h1>
-            <p>Es el conjunto de normas y leyes que regulan la circulación de vehículos y peatones en el municipio de Villa Victoria.</p>
-            <ul>
-                <li>Licencias y permisos para conducir</li>
-                <li>Normas de circulación en calles y carreteras</li>
-                <li>Señales de tránsito y su significado</li>
-                <li>Velocidades permitidas</li>
-                <li>Faltas, multas y sanciones</li>
-            </ul>
-            <img src="https://www.meganoticias.mx/uploads/noticias/cuerpo/entro-en-vigor-nuevo-reglamento-de-transito-del-edomex-17641175220.jpg" alt="Reglamento Vial">
-            
-            <a target="_blank" href="https://legislacion.edomex.gob.mx/sites/legislacion.edomex.gob.mx/files/files/pdf/rgl/vig/rglvig079.pdf" class="btn-reglamento">
-                📄 Ver Reglamento Completo
-                <span>PDF oficial del Gobierno del Estado de México</span>
-            </a>
+
+        <div class="contenido-flex">
+            <div class="informacion">
+                <div class="tarjeta">
+                    <h1>📖 Reglamento Vial</h1>
+                    <p>Es el conjunto de normas y leyes que regulan la circulación de vehículos y peatones en el municipio de Villa Victoria.</p>
+                    <ul>
+                        <li>Licencias y permisos para conducir</li>
+                        <li>Normas de circulación en calles y carreteras</li>
+                        <li>Señales de tránsito y su significado</li>
+                        <li>Velocidades permitidas</li>
+                        <li>Faltas, multas y sanciones</li>
+                    </ul>
+                    
+                    <div class="imagen-centrada">
+                        <img src="https://www.meganoticias.mx/uploads/noticias/cuerpo/entro-en-vigor-nuevo-reglamento-de-transito-del-edomex-17641175220.jpg" alt="Reglamento Vial">
+                    </div>
+                    
+                    <a target="_blank" href="https://legislacion.edomex.gob.mx/sites/legislacion.edomex.gob.mx/files/files/pdf/rgl/vig/rglvig079.pdf" class="btn-reglamento">
+                        📄 Ver Reglamento Completo
+                        <span>PDF oficial del Gobierno del Estado de México</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 🖼️ Espacio para tu imagen del leopardo -->
+            <div class="imagen-lado">
+                <img src="cecyto1.jpeg" alt="Leopardo CECyTEM" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Golde33443.jpg/320px-Golde33443.jpg'; this.alt='Imagen ilustrativa';">
+            </div>
         </div>
     </div>
 </body>

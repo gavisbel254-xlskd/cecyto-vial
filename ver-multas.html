@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ver Multas 📋 | CECyTO VIAL</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            background: linear-gradient(rgba(30,10,0,0.85), rgba(0,0,0,0.9)), url('https://tse2.mm.bing.net/th/id/OIP.zFBGqLJtw08tkKI6EqwerQHaDc?r=0&pid=Api&h=220&P=0');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+        .contenedor { max-width: 1200px; margin: 0 auto; }
+        .volver {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid #ff0;
+            color: #ff0;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 8px #ff0;
+            margin-bottom: 30px;
+        }
+        .volver:hover { background: #ff0; color: #000; box-shadow: 0 0 20px #ff0; }
+        h1 {
+            color: #ff0;
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px #ff0;
+        }
+        .contenido-flex {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            align-items: flex-start;
+        }
+        .tabla-contenedor {
+            flex: 1;
+            min-width: 400px;
+            background: rgba(0,0,0,0.6);
+            border: 2px solid #ff0;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 0 15px #ff0, inset 0 0 20px rgba(255,255,0,0.1);
+        }
+        .buscador {
+            margin-bottom: 20px;
+        }
+        .buscador input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid #888;
+            color: #fff;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+        .buscador input:focus {
+            border-color: #ff0;
+            box-shadow: 0 0 8px rgba(255,255,0,0.4);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th {
+            color: #ff0;
+            padding: 12px 8px;
+            text-align: left;
+            border-bottom: 2px solid #ff0;
+            font-size: 14px;
+        }
+        td {
+            color: #fff;
+            padding: 12px 8px;
+            border-bottom: 1px solid rgba(255,255,0,0.2);
+            font-size: 14px;
+        }
+        tr:hover {
+            background: rgba(255,255,0,0.05);
+        }
+        .estado-pendiente { color: #f90; }
+        .estado-pagada { color: #0f0; }
+        .btn-pagar {
+            padding: 6px 12px;
+            background: transparent;
+            border: 1px solid #0f0;
+            color: #0f0;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+            margin-right: 5px;
+            transition: all 0.2s ease;
+        }
+        .btn-pagar:hover { background: #0f0; color: #000; }
+        .btn-eliminar {
+            padding: 6px 12px;
+            background: transparent;
+            border: 1px solid #f00;
+            color: #f00;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s ease;
+        }
+        .btn-eliminar:hover { background: #f00; color: #fff; }
+        .vacio {
+            text-align: center;
+            color: #888;
+            padding: 40px 20px;
+            font-size: 16px;
+        }
+        .cargando {
+            text-align: center;
+            color: #ff0;
+            padding: 30px;
+        }
+        .imagen-lado {
+            flex: 0 0 280px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: sticky;
+            top: 30px;
+        }
+        .imagen-lado img {
+            width: 100%;
+            border-radius: 12px;
+            border: 3px solid #ff0;
+            box-shadow: 0 0 15px rgba(255,255,0,0.3);
+        }
+        .mensaje {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            display: none;
+            font-size: 14px;
+        }
+        .exito { background: rgba(0,255,0,0.1); border: 1px solid #0f0; color: #0f0; }
+        .error { background: rgba(255,0,0,0.1); border: 1px solid #f00; color: #f66; }
+
+        @media (max-width: 768px) {
+            .contenido-flex { flex-direction: column; }
+            .imagen-lado { width: 100%; position: static; }
+            table { display: block; overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <a href="admin.html" class="volver">⬅️ Volver al Panel de Administración</a>
+        <h1>📋 Lista de Multas</h1>
+
+        <div class="contenido-flex">
+            <div class="tabla-contenedor">
+                <div class="buscador">
+                    <input type="text" id="buscar" placeholder="🔍 Buscar por matrícula...">
+                </div>
+
+                <div id="cargando" class="cargando">⏳ Cargando multas...</div>
+
+                <table id="tablaMultas" style="display: none;">
+                    <thead>
+                        <tr>
+                            <th>📅 Fecha</th>
+                            <th>🚗 Matrícula</th>
+                            <th>⚖️ Tipo</th>
+                            <th>💰 Monto</th>
+                            <th>📊 Estado</th>
+                            <th>⚙️ Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaMultas"></tbody>
+                </table>
+
+                <div id="sinDatos" class="vacio" style="display: none;">
+                    📭 No hay multas registradas aún.<br>
+                    <a href="generar-multas.html" style="color: #ff0;">¡Genera la primera aquí!</a>
+                </div>
+
+                <div id="mensajeExito" class="mensaje exito">✅ Operación realizada correctamente</div>
+                <div id="mensajeError" class="mensaje error">⚠️ Ocurrió un error</div>
+            </div>
+
+            <!-- 🖼️ Imagen del leopardo al lado -->
+            <div class="imagen-lado">
+                <img src="cecyto1.jpeg" alt="Leopardo CECyTEM" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Golde33443.jpg/320px-Golde33443.jpg'; this.alt='Imagen ilustrativa';">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let todasLasMultas = [];
+
+        function mostrarMultas(lista) {
+            const cuerpo = document.getElementById('listaMultas');
+            cuerpo.innerHTML = '';
+            
+            lista.forEach(multa => {
+                const fila = document.createElement('tr');
+                fila.innerHTML = `
+                    <td>${multa.fecha}</td>
+                    <td>${multa.matricula}</td>
+                    <td>${multa.tipo_multa}</td>
+                    <td>$${multa.monto}</td>
+                    <td class="${multa.estado === 'pagada' ? 'estado-pagada' : 'estado-pendiente'}">
+                        ${multa.estado === 'pagada' ? '✅ Pagada' : '⏳ Pendiente'}
+                    </td>
+                    <td>
+                        ${multa.estado !== 'pagada' 
+                            ? `<button class="btn-pagar" onclick="marcarPagada('${multa.id}')">✓ Pagada</button>` 
+                            : ''}
+                        <button class="btn-eliminar" onclick="eliminarMulta('${multa.id}')">🗑️ Eliminar</button>
+                    </td>
+                `;
+                cuerpo.appendChild(fila);
+            });
+        }
+
+        async function cargarMultas() {
+            const cargando = document.getElementById('cargando');
+            const tabla = document.getElementById('tablaMultas');
+            const sinDatos = document.getElementById('sinDatos');
+
+            try {
+                const { data, error } = await supabaseClient
+                    .from('multas')
+                    .select('*')
+                    .order('fecha', { ascending: false });
+
+                if (error) throw error;
+
+                todasLasMultas = data || [];
+                
+                cargando.style.display = 'none';
+
+                if (todasLasMultas.length === 0) {
+                    sinDatos.style.display = 'block';
+                    return;
+                }
+
+                tabla.style.display = 'table';
+                mostrarMultas(todasLasMultas);
+
+            } catch (err) {
+                console.error('Error:', err);
+                cargando.textContent = '❌ Error al cargar: ' + err.message;
+            }
+        }
+
+        async function marcarPagada(id) {
+            try {
+                const { error } = await supabaseClient
+                    .from('multas')
+                    .update({ estado: 'pagada' })
+                    .eq('id', id);
+
+                if (error) throw error;
+                
+                document.getElementById('mensajeExito').style.display = 'block';
+                setTimeout(() => {
+                    document.getElementById('mensajeExito').style.display = 'none';
+                }, 2500);
+                
+                cargarMultas();
+            } catch (err) {
+                console.error('Error:', err);
+                document.getElementById('mensajeError').textContent = '⚠️ ' + err.message;
+                document.getElementById('mensajeError').style.display = 'block';
+                setTimeout(() => {
+                    document.getElementById('mensajeError').style.display = 'none';
+                }, 3000);
+            }
+        }
+
+        async function eliminarMulta(id) {
+            if (!confirm('¿Seguro que quieres eliminar esta multa?')) return;
+            
+            try {
+                const { error } = await supabaseClient
+                    .from('multas')
+                    .delete()
+                    .eq('id', id);
+
+                if (error) throw error;
+                
+                document.getElementById('mensajeExito').textContent = '✅ Multa eliminada';
+                document.getElementById('mensajeExito').style.display = 'block';
+                setTimeout(() => {
+                    document.getElementById('mensajeExito').style.display = 'none';
+                }, 2500);
+                
+                cargarMultas();
+            } catch (err) {
+                console.error('Error:', err);
+                document.getElementById('mensajeError').textContent = '⚠️ ' + err.message;
+                document.getElementById('mensajeError').style.display = 'block';
+                setTimeout(() => {
+                    document.getElementById('mensajeError').style.display = 'none';
+                }, 3000);
+            }
+        }
+
+        // Buscador en tiempo real
+        document.getElementById('buscar').addEventListener('input', (e) => {
+            const texto = e.target.value.toUpperCase();
+            const filtradas = todasLasMultas.filter(m => 
+                m.matricula.toUpperCase().includes(texto)
+            );
+            mostrarMultas(filtradas);
+        });
+
+        // Cargar al iniciar
+        cargarMultas();
+    </script>
+</body>
+</html>

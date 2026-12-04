@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generar Multas 💰 | CECyTO VIAL</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            background: linear-gradient(rgba(30,10,0,0.85), rgba(0,0,0,0.9)), url('https://tse2.mm.bing.net/th/id/OIP.zFBGqLJtw08tkKI6EqwerQHaDc?r=0&pid=Api&h=220&P=0');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+        .contenedor { max-width: 1100px; margin: 0 auto; }
+        .volver {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid #ff0;
+            color: #ff0;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 8px #ff0;
+            margin-bottom: 30px;
+        }
+        .volver:hover { background: #ff0; color: #000; box-shadow: 0 0 20px #ff0; }
+        h1 {
+            color: #ff0;
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px #ff0;
+        }
+        .contenido-flex {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            align-items: flex-start;
+        }
+        .formulario {
+            flex: 1;
+            min-width: 380px;
+            background: rgba(0,0,0,0.6);
+            border: 2px solid #ff0;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 0 15px #ff0, inset 0 0 20px rgba(255,255,0,0.1);
+        }
+        label {
+            color: #ff0;
+            font-size: 16px;
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid #888;
+            color: #fff;
+            border-radius: 8px;
+            font-size: 15px;
+            margin-bottom: 20px;
+            outline: none;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: #ff0;
+            box-shadow: 0 0 8px rgba(255,255,0,0.4);
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #ff0, #cc0);
+            color: #000;
+            font-size: 17px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 12px rgba(255,255,0,0.4);
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(255,255,0,0.6);
+        }
+        button:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+        .mensaje {
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 8px;
+            display: none;
+        }
+        .exito { background: rgba(0,255,0,0.1); border: 1px solid #0f0; color: #0f0; }
+        .error { background: rgba(255,0,0,0.1); border: 1px solid #f00; color: #f66; }
+        .imagen-lado {
+            flex: 0 0 280px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: sticky;
+            top: 30px;
+        }
+        .imagen-lado img {
+            width: 100%;
+            border-radius: 12px;
+            border: 3px solid #ff0;
+            box-shadow: 0 0 15px rgba(255,255,0,0.3);
+        }
+
+        @media (max-width: 768px) {
+            .contenido-flex { flex-direction: column; }
+            .imagen-lado { width: 100%; position: static; }
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <a href="admin.html" class="volver">⬅️ Volver al Panel de Administración</a>
+        <h1>💰 Generar Nueva Multa</h1>
+
+        <div class="contenido-flex">
+            <div class="formulario">
+                <form id="formMulta">
+                    <label for="fecha">📅 Fecha:</label>
+                    <input type="date" id="fecha" required>
+
+                    <label for="matricula">🚗 Matrícula del Vehículo:</label>
+                    <input type="text" id="matricula" placeholder="Ej: ABC-123-CD" required>
+
+                    <label for="tipo_multa">⚖️ Tipo de Multa:</label>
+                    <select id="tipo_multa" required>
+                        <option value="">-- Selecciona un tipo --</option>
+                        <option value="leve">🟢 Leve</option>
+                        <option value="media">🟡 Media</option>
+                        <option value="grave">🔴 Grave</option>
+                        <option value="administrativa">📋 Administrativa</option>
+                        <option value="sancion_economica">💰 Sanción Económica</option>
+                    </select>
+
+                    <label for="infraccion">📝 Descripción de la Infracción:</label>
+                    <textarea id="infraccion" rows="3" placeholder="Describe qué norma se incumplió..." required></textarea>
+
+                    <label for="monto">💵 Monto a Pagar ($):</label>
+                    <input type="number" id="monto" placeholder="0.00" step="0.01" required>
+
+                    <label for="sancion">🔨 Sanción:</label>
+                    <select id="sancion" required>
+                        <option value="">-- Selecciona sanción --</option>
+                        <option value="ninguna">✅ Ninguna</option>
+                        <option value="corralon">🚛 Corralón</option>
+                        <option value="trabajo_comunitario">🧹 Trabajo Comunitario</option>
+                        <option value="licencia_suspendida">📕 Licencia Suspendida</option>
+                    </select>
+
+                    <label for="estado">🔵 Estado:</label>
+                    <select id="estado" required>
+                        <option value="pendiente">⏳ Pendiente</option>
+                        <option value="pagada">✅ Pagada</option>
+                    </select>
+
+                    <button type="submit" id="btnGuardar">💾 Guardar Multa</button>
+                </form>
+
+                <div id="mensajeExito" class="mensaje exito">
+                    ✅ ¡Multa registrada correctamente!
+                </div>
+                <div id="mensajeError" class="mensaje error">
+                    ⚠️ Error al guardar. Intenta nuevamente.
+                </div>
+            </div>
+
+            <!-- 🖼️ Imagen del leopardo al lado -->
+            <div class="imagen-lado">
+                <img src="cecyto2.jpeg" alt="Leopardo CECyTEM" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Golde33443.jpg/320px-Golde33443.jpg'; this.alt='Imagen ilustrativa';">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Establecer fecha de hoy automáticamente
+        document.getElementById('fecha').valueAsDate = new Date();
+
+        const form = document.getElementById('formMulta');
+        const btnGuardar = document.getElementById('btnGuardar');
+        const msgExito = document.getElementById('mensajeExito');
+        const msgError = document.getElementById('mensajeError');
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            msgExito.style.display = 'none';
+            msgError.style.display = 'none';
+            btnGuardar.disabled = true;
+            btnGuardar.textContent = '⏳ Guardando...';
+
+            const multa = {
+                fecha: document.getElementById('fecha').value,
+                matricula: document.getElementById('matricula').value.toUpperCase(),
+                tipo_multa: document.getElementById('tipo_multa').value,
+                infraccion: document.getElementById('infraccion').value,
+                monto: parseFloat(document.getElementById('monto').value),
+                sancion: document.getElementById('sancion').value,
+                estado: document.getElementById('estado').value
+            };
+
+            try {
+                const { data, error } = await supabaseClient
+                    .from('multas')
+                    .insert([multa])
+                    .select();
+
+                if (error) throw error;
+
+                msgExito.style.display = 'block';
+                form.reset();
+                document.getElementById('fecha').valueAsDate = new Date(); // Restaurar fecha
+
+                setTimeout(() => {
+                    msgExito.style.display = 'none';
+                }, 4000);
+
+            } catch (err) {
+                console.error('Error:', err);
+                msgError.textContent = '⚠️ ' + err.message;
+                msgError.style.display = 'block';
+            }
+
+            btnGuardar.disabled = false;
+            btnGuardar.textContent = '💾 Guardar Multa';
+        });
+    </script>
+</body>
+</html>
